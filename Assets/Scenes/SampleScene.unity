@@ -754,7 +754,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 587509260}
-  - component: {fileID: 587509259}
+  - component: {fileID: 587509261}
   m_Layer: 0
   m_Name: MapController
   m_TagString: Untagged
@@ -762,31 +762,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &587509259
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 587509258}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7adfe02f1a2fe8b41b95a1c86483077c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MapController
-  terrainChunks:
-  - {fileID: 7172623497596758535, guid: 08614cda697e33c45bfe0ab27fa659dc, type: 3}
-  - {fileID: 7590661511975819941, guid: ddb35597b4735fd4daf36be08074b6b6, type: 3}
-  - {fileID: 7590661511975819941, guid: b2aa8d90844b9824d81f922fd1a0f57e, type: 3}
-  player: {fileID: 608880860}
-  checkerRadius: 0.4
-  terrainMask:
-    serializedVersion: 2
-    m_Bits: 64
-  currentChunk: {fileID: 6489057210815986636}
-  spawnedChunks: []
-  maxOpDist: 50
-  cooldownDuration: 1
 --- !u!4 &587509260
 Transform:
   m_ObjectHideFlags: 0
@@ -799,9 +774,32 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5974073982123106283}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &587509261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 587509258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7adfe02f1a2fe8b41b95a1c86483077c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapController
+  terrainChunks: []
+  player: {fileID: 0}
+  checkerRadius: 0
+  terrainMask:
+    serializedVersion: 2
+    m_Bits: 0
+  currentChunk: {fileID: 0}
+  spawnedChunks: []
+  maxOpDist: 0
+  cooldownDuration: 0
 --- !u!1 &608880860
 GameObject:
   m_ObjectHideFlags: 0
@@ -1204,7 +1202,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 587509260}
     m_Modifications:
     - target: {fileID: 519158951158220773, guid: 08614cda697e33c45bfe0ab27fa659dc, type: 3}
       propertyPath: m_TileAssetArray.Array.data[0].m_Data
@@ -1248,15 +1246,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3657291931800002719, guid: 08614cda697e33c45bfe0ab27fa659dc, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 3657291931800002719, guid: 08614cda697e33c45bfe0ab27fa659dc, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 3657291931800002719, guid: 08614cda697e33c45bfe0ab27fa659dc, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 3657291931800002719, guid: 08614cda697e33c45bfe0ab27fa659dc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1290,6 +1288,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6489057210815986637}
   m_SourcePrefab: {fileID: 100100000, guid: 08614cda697e33c45bfe0ab27fa659dc, type: 3}
+--- !u!4 &5974073982123106283 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3657291931800002719, guid: 08614cda697e33c45bfe0ab27fa659dc, type: 3}
+  m_PrefabInstance: {fileID: 5974073982123106282}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6489057210815986636 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7172623497596758535, guid: 08614cda697e33c45bfe0ab27fa659dc, type: 3}
@@ -1322,5 +1325,4 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 608880863}
-  - {fileID: 5974073982123106282}
   - {fileID: 587509260}
