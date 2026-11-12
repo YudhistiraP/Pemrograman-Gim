@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
+    public EnemyScriptableObject enemyData;
     Transform player;
-    public float moveSpeed;
+    
 
     void Start()
     {
@@ -15,7 +16,7 @@ public class EnemyMovement : MonoBehaviour
         transform.position = Vector2.MoveTowards(
             transform.position,
             player.position,
-            moveSpeed * Time.deltaTime
+            enemyData.MoveSpeed * Time.deltaTime
         );
 
         DirectionChecker();

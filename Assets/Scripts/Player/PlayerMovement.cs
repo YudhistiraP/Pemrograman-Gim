@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float moveSpeed;
     Rigidbody2D rb;
+    public CharacterScriptableObject characterData;
+
     [HideInInspector]
     public Vector2 moveDir;
     [HideInInspector]
@@ -13,6 +15,8 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector]
     public Vector2 lastMovedVector;
 
+    public enum ControlType { oldInputManager, newInputSystem };
+    public ControlType controlType = ControlType.oldInputManager;
 
 
     void Start()
@@ -24,7 +28,9 @@ public class PlayerMovement : MonoBehaviour
     
     void Update()
     {
-        InputManagement();
+        if(controlType == ControlType.oldInputManager)
+            InputManagement();
+
 
     }
 
@@ -39,7 +45,24 @@ public class PlayerMovement : MonoBehaviour
         float moveY = Input.GetAxisRaw("Vertical");
         moveDir = new Vector2(moveX, moveY).normalized;
 
-        if(moveDir.x != 0)
+        UpdateLastMovedVector();
+    }
+
+    void Move()
+    {
+        rb.linearVelocity = new Vector2(moveDir.x * characterData.MovementSpeed, moveDir.y * characterData.MovementSpeed);
+    }
+
+    public void OnMove(InputValue value)
+    {
+        moveDir = value.Get<Vector2>().normalized;
+        UpdateLastMovedVector();
+    }
+
+    void UpdateLastMovedVector() 
+    {
+
+        if (moveDir.x != 0)
         {
             lastHorizontalVector = moveDir.x;
             lastMovedVector = new Vector2(lastHorizontalVector, 0f);
@@ -49,14 +72,9 @@ public class PlayerMovement : MonoBehaviour
             lastVerticalVector = moveDir.y;
             lastMovedVector = new Vector2(0f, lastVerticalVector);
         }
-        if(moveDir.x !=0 && moveDir.y != 0)
+        if (moveDir.x != 0 && moveDir.y != 0)
         {
             lastMovedVector = new Vector2(lastHorizontalVector, lastVerticalVector);
         }
-    }
-
-    void Move()
-    {
-        rb.linearVelocity = new Vector2(moveDir.x * moveSpeed, moveDir.y * moveSpeed);
     }
 }

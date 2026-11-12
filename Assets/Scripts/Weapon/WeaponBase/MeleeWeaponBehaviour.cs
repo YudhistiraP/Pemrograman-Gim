@@ -1,17 +1,47 @@
+
 using UnityEngine;
 
 public class MeleeWeaponBehaviour : MonoBehaviour
 {
     public float destroyTime;
+    public WeaponScriptableObject weaponData;
+
+    protected float currentDamage;
+    protected float currentCooldownDuration;
+    protected float currentSpeed;
+    protected int currentPierce;
+
+    protected virtual void Awake()
+    {
+        currentDamage = weaponData.Damage;
+        currentCooldownDuration = weaponData.CooldownDuration;
+        currentSpeed = weaponData.Speed;
+        currentPierce = weaponData.Pierce;
+    }
 
     protected virtual void Start()
     {
         Destroy(gameObject, destroyTime);
     }
 
-    // Update is called once per frame
-    void Update()
+    protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
-        
+        if (collision.CompareTag("Enemy"))
+        {
+            EnemyStats enemy = collision.GetComponent<EnemyStats>();
+
+            if (enemy != null)
+            {
+                enemy.TakeDamage(currentDamage);
+            }
+        }
+        else if (collision.CompareTag("Prop"))
+        {
+            if (collision.gameObject.TryGetComponent(out BreakableProps breakable))
+            {
+                breakable.TakeDamage(currentDamage);
+                
+            }
+        }
     }
 }

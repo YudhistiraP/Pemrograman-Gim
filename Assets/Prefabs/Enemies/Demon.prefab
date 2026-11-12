@@ -13,9 +13,11 @@ GameObject:
   - component: {fileID: 3900661030255958683}
   - component: {fileID: 7093702750425809814}
   - component: {fileID: 4388574489037165052}
+  - component: {fileID: -647368117423107553}
+  - component: {fileID: -5719951016853699330}
   m_Layer: 0
   m_Name: Demon
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -175,4 +177,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f23eb8adb58d3d945add870914dad50a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  moveSpeed: 5
+  enemyData: {fileID: 11400000, guid: ea261f6bdce345946902f17f8775d829, type: 2}
+--- !u!114 &-647368117423107553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4945356714060425126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a8b7d860b69994eba4595d3bee9fc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
+  enemyData: {fileID: 11400000, guid: ea261f6bdce345946902f17f8775d829, type: 2}
+--- !u!114 &-5719951016853699330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4945356714060425126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a019c3d884a4a44c95e023f55f22fcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropRateManager
+  drops:
+  - name: Small gem
+    prefab: {fileID: 8036979104228437810, guid: 6bc2151d1fe1d664e8a9dc903cb3c32a, type: 3}
+    dropRate: 50

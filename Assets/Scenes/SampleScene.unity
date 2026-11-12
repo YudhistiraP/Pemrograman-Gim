@@ -815,6 +815,9 @@ GameObject:
   - component: {fileID: 608880866}
   - component: {fileID: 608880868}
   - component: {fileID: 608880867}
+  - component: {fileID: 608880869}
+  - component: {fileID: 608880870}
+  - component: {fileID: 608880871}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -984,11 +987,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ed3b9b5cd3302a4ebe11db5b235008b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 8
+  characterData: {fileID: 11400000, guid: d03984347563c5848ab5790241c01ece, type: 2}
   moveDir: {x: 0, y: 0}
   lastHorizontalVector: 0
   lastVerticalVector: 0
   lastMovedVector: {x: 0, y: 0}
+  controlType: 0
 --- !u!95 &608880867
 Animator:
   serializedVersion: 7
@@ -1023,6 +1027,72 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b52dd3f682370e8419df6e00ac8eacf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+--- !u!114 &608880869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608880860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: bcf14574626e47a44b54dd5dbe412e29, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Player
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
+--- !u!114 &608880870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608880860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 912a58a62ee2f85488dcef857f507b04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  characterData: {fileID: 11400000, guid: d03984347563c5848ab5790241c01ece, type: 2}
+  experience: 0
+  level: 1
+  experienceCap: 0
+  invincibilityDuration: 0.5
+  levelRanges:
+  - startLevel: 1
+    endLevel: 3
+    experienceCapIncrease: 100
+  - startLevel: 4
+    endLevel: 5
+    experienceCapIncrease: 200
+--- !u!114 &608880871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608880860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8da271e6c137944eb16c81b85cd8541, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCollector
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1147,7 +1217,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1418671405
 Transform:
   m_ObjectHideFlags: 0
@@ -1175,11 +1245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbbb3659cdac87a46aeb992fa5ece2f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ImmolationController
-  prefab: {fileID: 7964483800326280433, guid: 327c4525741e29448ab101706280da2c, type: 3}
-  damage: 0
-  speed: 0
-  cooldownDuration: 0
-  pierce: 0
+  weaponData: {fileID: 11400000, guid: 06a2e48b6723c584d88ac45f48f64e0e, type: 2}
 --- !u!114 &1550888904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1230,7 +1296,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1715074221
 Transform:
   m_ObjectHideFlags: 0
@@ -1258,11 +1324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49177e88e9507a54098f0fadc102ffea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnifeController
-  prefab: {fileID: 4791845266345016455, guid: b18839c992e60f546a39a4469e122ed7, type: 3}
-  damage: 0
-  speed: 15
-  cooldownDuration: 2
-  pierce: 0
+  weaponData: {fileID: 11400000, guid: 08154ae1c4379a647905bb9062bb88fc, type: 2}
 --- !u!114 &2014815497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1305,13 +1367,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -5719951016853699330, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
+      propertyPath: drops.Array.data[0].dropRate
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 2799702611444109796, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 6.06
       objectReference: {fileID: 0}
     - target: {fileID: 2799702611444109796, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.89
       objectReference: {fileID: 0}
     - target: {fileID: 2799702611444109796, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1346,16 +1412,40 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4388574489037165052, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388574489037165052, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
       propertyPath: moveSpeed
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4634049100396657570, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4634049100396657570, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 244750487
       objectReference: {fileID: 0}
     - target: {fileID: 4945356714060425126, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
       propertyPath: m_Name
       value: Demon
       objectReference: {fileID: 0}
+    - target: {fileID: 4945356714060425126, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 7093702750425809814, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
       propertyPath: m_IsTrigger
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7093702750425809814, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
+      propertyPath: m_EdgeRadius
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7093702750425809814, guid: c0fbe24ab5840444da3f371027c4ed50, type: 3}
+      propertyPath: m_CompositeOperation
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
