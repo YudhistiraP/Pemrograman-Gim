@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 521df1cb009f1274d8f1e7b60e4daa05, type: 3}
   m_Name: John Knight
   m_EditorClassIdentifier: Assembly-CSharp::CharacterScriptableObject
-  startingWeapon: {fileID: 0}
+  startingWeapon: {fileID: 62253044414192585, guid: 7cecb8514214f094dae43b7c8e9076d9, type: 3}
   maxHealth: 100
-  regenerationRate: 0
+  regenerationRate: 2
   movementSpeed: 8
   might: 0
   projectileSpeed: 0
+  magnet: 1

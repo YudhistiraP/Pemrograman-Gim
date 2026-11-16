@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     Rigidbody2D rb;
-    public CharacterScriptableObject characterData;
 
     [HideInInspector]
     public Vector2 moveDir;
@@ -18,9 +17,12 @@ public class PlayerMovement : MonoBehaviour
     public enum ControlType { oldInputManager, newInputSystem };
     public ControlType controlType = ControlType.oldInputManager;
 
+    PlayerStats player;
+
 
     void Start()
     {
+        player = GetComponent<PlayerStats>();
         rb = GetComponent<Rigidbody2D>();
         lastMovedVector = new Vector2(1, 0f);
     }
@@ -50,7 +52,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Move()
     {
-        rb.linearVelocity = new Vector2(moveDir.x * characterData.MovementSpeed, moveDir.y * characterData.MovementSpeed);
+        rb.linearVelocity = new Vector2(moveDir.x * player.currentMovementSpeed, moveDir.y * player.currentMovementSpeed);
     }
 
     public void OnMove(InputValue value)

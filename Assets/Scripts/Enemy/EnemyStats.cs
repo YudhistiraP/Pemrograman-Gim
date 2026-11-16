@@ -4,9 +4,12 @@ public class EnemyStats : MonoBehaviour
 {
     public EnemyScriptableObject enemyData;
 
-    float currentHealth;
-    float currentDamage;
-    float currentMoveSpeed;
+    [HideInInspector]
+    public float currentHealth;
+    [HideInInspector]
+    public float currentDamage;
+    [HideInInspector]
+    public float currentMoveSpeed;
 
     void Awake()
     {
@@ -29,7 +32,7 @@ public class EnemyStats : MonoBehaviour
         Destroy(gameObject);
     }
 
-    void OnCollisionStay2D(Collision2D collision)
+    void OnCollisionStay2D(UnityEngine.Collision2D collision)
     {
         if(collision.gameObject.CompareTag("Player"))
         {

@@ -2,12 +2,13 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
-    public EnemyScriptableObject enemyData;
+    EnemyStats enemy;
     Transform player;
     
 
     void Start()
     {
+        enemy = GetComponent<EnemyStats>();
         player = FindAnyObjectByType<PlayerMovement>().transform;
     }
 
@@ -16,7 +17,7 @@ public class EnemyMovement : MonoBehaviour
         transform.position = Vector2.MoveTowards(
             transform.position,
             player.position,
-            enemyData.MoveSpeed * Time.deltaTime
+            enemy.currentMoveSpeed * Time.deltaTime
         );
 
         DirectionChecker();
