@@ -177,7 +177,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f23eb8adb58d3d945add870914dad50a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  enemyData: {fileID: 11400000, guid: ea261f6bdce345946902f17f8775d829, type: 2}
 --- !u!114 &-647368117423107553
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,6 +190,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   enemyData: {fileID: 11400000, guid: ea261f6bdce345946902f17f8775d829, type: 2}
+  currentHealth: 0
+  currentDamage: 0
+  currentMoveSpeed: 0
+  despawnDistance: 20
 --- !u!114 &-5719951016853699330
 MonoBehaviour:
   m_ObjectHideFlags: 0
