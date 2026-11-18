@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Immolation Weapon
   m_EditorClassIdentifier: Assembly-CSharp::WeaponScriptableObject
   prefab: {fileID: 575111934619975900, guid: 55333f1448eca9744a2fabe821aaf5d9, type: 3}
-  damage: 3
+  damage: 5
   speed: 0
-  cooldownDuration: 2
+  cooldownDuration: 0.5
   pierce: -1
+  level: 1
+  nextLevelPrefab: {fileID: 3234597139656787497, guid: 2ed0ddc029034b74a9c190666390bde6, type: 3}
+  icon: {fileID: -9055209025805820190, guid: 80621c8358bf638428a0af6f158fb06b, type: 3}

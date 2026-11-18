@@ -68,4 +68,5 @@ public class EnemyStats : MonoBehaviour
         EnemySpawner es = FindAnyObjectByType<EnemySpawner>();
         transform.position = player.position + es.relativeSpawnPoints[Random.Range(0, es.relativeSpawnPoints.Count)].position;
     }
+
 }

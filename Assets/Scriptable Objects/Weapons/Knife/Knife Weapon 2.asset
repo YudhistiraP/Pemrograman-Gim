@@ -10,10 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ef7ff21f54944d4aaedb6dee6693f2b, type: 3}
-  m_Name: Knife Weapon
+  m_Name: Knife Weapon 2
   m_EditorClassIdentifier: Assembly-CSharp::WeaponScriptableObject
   prefab: {fileID: 4193857487347460460, guid: 6331f3b9131b7a249a4965f9b601b53e, type: 3}
-  damage: 5
+  damage: 7
   speed: 15
   cooldownDuration: 2
   pierce: 0
+  level: 2
+  nextLevelPrefab: {fileID: 0}
+  icon: {fileID: 1180039066068472714, guid: ef28197fe6c31b648952e2cb7e82cbb9, type: 3}

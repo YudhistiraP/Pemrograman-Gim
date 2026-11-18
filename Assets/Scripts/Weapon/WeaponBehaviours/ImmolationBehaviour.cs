@@ -72,7 +72,7 @@ public class ImmolationBehaviour : MeleeWeaponBehaviour
 
         while (enemy != null && markedEnemies.ContainsKey(enemy))
         {
-            enemy.TakeDamage(currentDamage);
+            enemy.TakeDamage(GetCurrentDamage());
             yield return wait;
         }
 
@@ -87,7 +87,7 @@ public class ImmolationBehaviour : MeleeWeaponBehaviour
 
         while (prop != null && markedProps.ContainsKey(prop))
         {
-            prop.TakeDamage(currentDamage);
+            prop.TakeDamage(GetCurrentDamage());
             yield return wait;
         }
 

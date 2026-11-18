@@ -20,7 +20,7 @@ public class PlayerStats : MonoBehaviour
     [HideInInspector]
     public float currentMagnet;
 
-    public List<GameObject> spawnedWeapons;
+    
 
     [Header("Experience/Level")]
     public int experience = 0;
@@ -42,11 +42,20 @@ public class PlayerStats : MonoBehaviour
 
     public List<LevelRange> levelRanges;
 
+    InventoryManager inventory;
+    public int weaponIndex;
+    public int itemIndex;
+
+    public GameObject secondWeaponTest;
+    public GameObject firstItemTest, secondItemTest;
 
     private void Awake()
     {
         characterData = CharacterSelector.GetData();
         CharacterSelector.instance.DestroySingleton();
+
+        inventory = GetComponent<InventoryManager>();
+
     
         currentHealth = characterData.MaxHealth;
         currentMight = characterData.Might;
@@ -56,7 +65,9 @@ public class PlayerStats : MonoBehaviour
         currentMagnet = characterData.Magnet;
 
         SpawnWeapon(characterData.StartingWeapon);
-
+        SpawnWeapon(secondWeaponTest);
+        SpawnItem(firstItemTest);
+        SpawnItem(secondItemTest);
     }
 
     private void Start()
@@ -154,9 +165,32 @@ public class PlayerStats : MonoBehaviour
 
     public void SpawnWeapon(GameObject weapon)
     {
+
+        if(weaponIndex >= inventory.weaponSlots.Count - 1)
+        {
+            Debug.LogError("Inventory Full");
+            return;
+        }
         GameObject spawnedWeapon = Instantiate(weapon, transform.position, Quaternion.identity);
         spawnedWeapon.transform.SetParent(transform);
-        spawnedWeapons.Add(spawnedWeapon);
+        inventory.AddWeapon(weaponIndex, spawnedWeapon.GetComponent<WeaponController>());
+
+        weaponIndex++;
     }
-    
+
+    public void SpawnItem(GameObject item)
+    {
+
+        if (itemIndex >= inventory.itemSlots.Count - 1)
+        {
+            Debug.LogError("Inventory Full");
+            return;
+        }
+        GameObject spawnedItem = Instantiate(item, transform.position, Quaternion.identity);
+        spawnedItem.transform.SetParent(transform);
+        inventory.AddPassiveItem(itemIndex, spawnedItem.GetComponent<PassiveItem>());
+
+        itemIndex++;
+    }
+
 }
