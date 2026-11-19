@@ -7,20 +7,112 @@ public class PlayerStats : MonoBehaviour
     public CharacterScriptableObject characterData;
 
     //Current Stats
-    [HideInInspector]
-    public float currentHealth;
-    [HideInInspector]
-    public float currentMight;
-    [HideInInspector]
-    public float currentProjectileSpeed;
-    [HideInInspector]
-    public float currentMovementSpeed;
-    [HideInInspector]
-    public float currentRegenerationRate;
-    [HideInInspector]
-    public float currentMagnet;
-
     
+    float currentHealth;    
+    float currentMight;    
+    float currentProjectileSpeed;    
+    float currentMovementSpeed;    
+    float currentRegenerationRate;    
+    float currentMagnet;
+
+    #region Current Stats Properties
+    public float CurrentHealth
+    {
+        get { return currentHealth; }
+        set
+        {
+            if(currentHealth != value)
+            {
+                currentHealth = value;
+                if(GameManager.instance != null)
+                {
+                    GameManager.instance.currentHealthDisplay.text = "Health : " + currentHealth;
+                }
+            }
+        }
+    }
+
+    public float CurrentMight
+    {
+        get { return currentMight; }
+        set
+        {
+            if (currentMight != value)
+            {
+                currentMight = value;
+                if (GameManager.instance != null)
+                {
+                    GameManager.instance.currentMightDisplay.text = "Might : " + currentMight;
+                }
+            }
+        }
+    }
+
+    public float CurrentProjectileSpeed
+    {
+        get { return currentProjectileSpeed; }
+        set
+        {
+            if (currentProjectileSpeed != value)
+            {
+                currentProjectileSpeed = value;
+                if (GameManager.instance != null)
+                {
+                    GameManager.instance.currentProjectileSpeedDisplay.text = "Proj. Speed : " + currentProjectileSpeed;
+                }
+            }
+        }
+    }
+
+    public float CurrentMovementSpeed
+    {
+        get { return currentMovementSpeed; }
+        set
+        {
+            if (currentMovementSpeed != value)
+            {
+                currentMovementSpeed = value;
+                if (GameManager.instance != null)
+                {
+                    GameManager.instance.currentMovementSpeedDisplay.text = "Mov. Speed : " + currentMovementSpeed;
+                }
+
+            }
+        }
+    }
+
+    public float CurrentRegenerationRate
+    {
+        get { return currentRegenerationRate; }
+        set
+        {
+            if (currentRegenerationRate != value)
+            {
+                currentRegenerationRate = value;
+                if (GameManager.instance != null)
+                {
+                    GameManager.instance.currentRegenerationDisplay.text = "Regeneration : " + currentRegenerationRate;
+                }
+            }
+        }
+    }
+
+    public float CurrentMagnet
+    {
+        get { return currentMagnet; }
+        set
+        {
+            if (currentMagnet != value)
+            {
+                currentMagnet = value;
+                if (GameManager.instance != null)
+                {
+                    GameManager.instance.currentMagnetDisplay.text = "Magnet : " + currentMagnet;
+                }
+            }
+        }
+    }
+    #endregion
 
     [Header("Experience/Level")]
     public int experience = 0;
@@ -57,12 +149,12 @@ public class PlayerStats : MonoBehaviour
         inventory = GetComponent<InventoryManager>();
 
     
-        currentHealth = characterData.MaxHealth;
-        currentMight = characterData.Might;
-        currentProjectileSpeed = characterData.ProjectileSpeed;
-        currentMovementSpeed = characterData.MovementSpeed;
-        currentRegenerationRate = characterData.RegenerationRate;
-        currentMagnet = characterData.Magnet;
+        CurrentHealth = characterData.MaxHealth;
+        CurrentMight = characterData.Might;
+        CurrentProjectileSpeed = characterData.ProjectileSpeed;
+        CurrentMovementSpeed = characterData.MovementSpeed;
+        CurrentRegenerationRate = characterData.RegenerationRate;
+        CurrentMagnet = characterData.Magnet;
 
         SpawnWeapon(characterData.StartingWeapon);
         SpawnWeapon(secondWeaponTest);
@@ -73,6 +165,15 @@ public class PlayerStats : MonoBehaviour
     private void Start()
     {
         experienceCap = levelRanges[0].experienceCapIncrease;
+
+        GameManager.instance.currentHealthDisplay.text = "Health : " + currentHealth;
+        GameManager.instance.currentMightDisplay.text = "Might : " + currentMight;
+        GameManager.instance.currentProjectileSpeedDisplay.text = "Proj. Speed : " + currentProjectileSpeed;
+        GameManager.instance.currentMovementSpeedDisplay.text = "Mov. Speed : " + currentMovementSpeed;
+        GameManager.instance.currentRegenerationDisplay.text = "Regeneration : " + currentRegenerationRate;
+        GameManager.instance.currentMagnetDisplay.text = "Magnet : " + currentMagnet;
+
+        GameManager.instance.AssignChosenCharacterUI(characterData);
 
     }
 
@@ -121,11 +222,11 @@ public class PlayerStats : MonoBehaviour
     {
         if(!isInvincible)
         {
-            currentHealth -= dmg;
+            CurrentHealth -= dmg;
             invincibilityTimer = invincibilityDuration;
             isInvincible = true;
 
-            if (currentHealth <= 0)
+            if (CurrentHealth <= 0)
             {
                 Die();
             }
@@ -135,29 +236,35 @@ public class PlayerStats : MonoBehaviour
 
     public void Die()
     {
-        Debug.Log("Player has died");
+
+        if (!GameManager.instance.isGameOver)
+        {
+            GameManager.instance.AssignLevelReached(level);
+            GameManager.instance.AssignFinalLoadout(inventory.weaponUISlots, inventory.itemUISlots);
+            GameManager.instance.GameOver();
+        }
     }
 
     public void RestoreHealth(float amount)
     {
-        if (currentHealth < characterData.MaxHealth)
+        if (CurrentHealth < characterData.MaxHealth)
         {
-            currentHealth += amount;
-            if(currentHealth > characterData.MaxHealth)
+            CurrentHealth += amount;
+            if(CurrentHealth > characterData.MaxHealth)
             {
-                currentHealth = characterData.MaxHealth;
+                CurrentHealth = characterData.MaxHealth;
             }
         }
     }
 
     void Recover()
     {
-        if(currentHealth < characterData.MaxHealth)
+        if(CurrentHealth < characterData.MaxHealth)
         {
-            currentHealth += currentRegenerationRate * Time.deltaTime;
-            if(currentHealth > characterData.MaxHealth)
+            CurrentHealth += CurrentRegenerationRate * Time.deltaTime;
+            if(CurrentHealth > characterData.MaxHealth)
             {
-                currentHealth = characterData.MaxHealth;
+                CurrentHealth = characterData.MaxHealth;
             }
             
         }
