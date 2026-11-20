@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerStats : MonoBehaviour
 {
@@ -138,6 +140,11 @@ public class PlayerStats : MonoBehaviour
     public int weaponIndex;
     public int itemIndex;
 
+    [Header("UI")]
+    public Image healthBar;
+    public Image expBar;
+    public TextMeshProUGUI levelText;
+
     public GameObject secondWeaponTest;
     public GameObject firstItemTest, secondItemTest;
 
@@ -157,9 +164,7 @@ public class PlayerStats : MonoBehaviour
         CurrentMagnet = characterData.Magnet;
 
         SpawnWeapon(characterData.StartingWeapon);
-        SpawnWeapon(secondWeaponTest);
-        SpawnItem(firstItemTest);
-        SpawnItem(secondItemTest);
+        
     }
 
     private void Start()
@@ -174,6 +179,10 @@ public class PlayerStats : MonoBehaviour
         GameManager.instance.currentMagnetDisplay.text = "Magnet : " + currentMagnet;
 
         GameManager.instance.AssignChosenCharacterUI(characterData);
+
+        UpdateHealthBar();
+        UpdateExpBar();
+        UpdateLvlDisplay();
 
     }
 
@@ -195,6 +204,7 @@ public class PlayerStats : MonoBehaviour
     {
         experience += amount;
         LevelUpChecker();
+        UpdateExpBar();
     }
 
     void LevelUpChecker()
@@ -214,6 +224,10 @@ public class PlayerStats : MonoBehaviour
                 }
             }
             experienceCap += experienceCapIncrease;
+
+            UpdateLvlDisplay();
+
+            GameManager.instance.StartLevelUp();
         }
     }
 
@@ -230,6 +244,8 @@ public class PlayerStats : MonoBehaviour
             {
                 Die();
             }
+            UpdateHealthBar();
+
         }    
         
     }
@@ -298,6 +314,21 @@ public class PlayerStats : MonoBehaviour
         inventory.AddPassiveItem(itemIndex, spawnedItem.GetComponent<PassiveItem>());
 
         itemIndex++;
+    }
+
+    void UpdateHealthBar()
+    {
+        healthBar.fillAmount = currentHealth / characterData.MaxHealth;
+    }
+
+    void UpdateExpBar()
+    {
+        expBar.fillAmount = (float)experience / experienceCap;
+    }
+
+    void UpdateLvlDisplay()
+    {
+        levelText.text = "Lvl " + level.ToString();
     }
 
 }

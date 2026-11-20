@@ -15,4 +15,6 @@ MonoBehaviour:
   multiplier: 100
   level: 2
   nextLevelPrefab: {fileID: 0}
+  name: Boots Of Speed Lvl 2
+  description: More Speed!!
   icon: {fileID: -3040697513973818278, guid: ef28197fe6c31b648952e2cb7e82cbb9, type: 3}

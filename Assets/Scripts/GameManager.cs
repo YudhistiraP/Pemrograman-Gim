@@ -14,7 +14,8 @@ public class GameManager : MonoBehaviour
     {
         Gameplay,
         Paused,
-        GameOver
+        GameOver,
+        LevelUp
     }
 
     public GameState currentState;
@@ -23,6 +24,7 @@ public class GameManager : MonoBehaviour
     [Header("Screens")]
     public GameObject pauseScreen;
     public GameObject resultScreen;
+    public GameObject levelUpScreen;
 
     [Header("Current Stats")]
     public TextMeshProUGUI currentHealthDisplay;
@@ -36,11 +38,19 @@ public class GameManager : MonoBehaviour
     public Image chosenCharacterImage;
     public TextMeshProUGUI chosenCharacterName;
     public TextMeshProUGUI levelDisplay;
+    public TextMeshProUGUI timeSurvivedDisplay;
     public List<Image> finalWeaponUI = new List<Image>(6);
     public List<Image> finalItemUI = new List<Image>(6);
 
+    [Header("Stopwatch")]
+    public float timeLimit;
+    float stopwatch;
+    public TextMeshProUGUI stopwatchDisplay;
+
 
     public bool isGameOver = false;
+    public bool isChoosingUpgrade;
+    public GameObject playerObject;
 
     private void Awake()
     {
@@ -62,6 +72,7 @@ public class GameManager : MonoBehaviour
         {
             case GameState.Gameplay:
                 CheckPauseAndResume();
+                UpdateStopWatch();
                 break;
             case GameState.GameOver:
                 if (!isGameOver)
@@ -74,6 +85,15 @@ public class GameManager : MonoBehaviour
                 break;
             case GameState.Paused:
                 CheckPauseAndResume();
+                break;
+            case GameState.LevelUp:
+                if (!isChoosingUpgrade)
+                {
+                    isChoosingUpgrade = true;
+                    Time.timeScale = 0f;
+                    Debug.Log("upgrade");
+                    levelUpScreen.SetActive(true);
+                }
                 break;
             default:
                 Debug.LogWarning("State does not exist");
@@ -128,10 +148,12 @@ public class GameManager : MonoBehaviour
     {
         pauseScreen.SetActive(false);
         resultScreen.SetActive(false);
+        levelUpScreen.SetActive(false);
     }
 
     public void GameOver()
     {
+        timeSurvivedDisplay.text = stopwatchDisplay.text;
         ChangeState(GameState.GameOver);
     }
 
@@ -185,4 +207,37 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void UpdateStopWatch()
+    {
+        stopwatch += Time.deltaTime;
+
+        UpdateStopwatchDisplay();
+
+        if(stopwatch >= timeLimit)
+        {
+            GameOver();
+        }
+    }
+
+    void UpdateStopwatchDisplay()
+    {
+        int minutes = Mathf.FloorToInt(stopwatch / 60);
+        int seconds = Mathf.FloorToInt(stopwatch % 60);
+
+        stopwatchDisplay.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+    }
+
+    public void StartLevelUp()
+    {
+        ChangeState(GameState.LevelUp);
+        playerObject.SendMessage("RemoveAndApplyUpgrades");
+    }
+
+    public void EndLevelUp()
+    {
+        isChoosingUpgrade = false;
+        Time.timeScale = 1f;
+        levelUpScreen.SetActive(false);
+        ChangeState(GameState.Gameplay);
+    }
 }

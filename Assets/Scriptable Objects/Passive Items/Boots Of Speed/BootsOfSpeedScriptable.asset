@@ -15,4 +15,6 @@ MonoBehaviour:
   multiplier: 50
   level: 1
   nextLevelPrefab: {fileID: 5854158522788773361, guid: 0032abe14649e4f41898c4477c6c9f0d, type: 3}
+  name: Boots Of Speed
+  description: Increase Move Speed
   icon: {fileID: -3040697513973818278, guid: ef28197fe6c31b648952e2cb7e82cbb9, type: 3}

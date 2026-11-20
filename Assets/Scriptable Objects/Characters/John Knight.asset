@@ -15,7 +15,7 @@ MonoBehaviour:
   icon: {fileID: 4723107735738678597, guid: 02f2cad54bf6cdb4d8e1cda98a4d09fd, type: 3}
   name: John Knight
   startingWeapon: {fileID: 62253044414192585, guid: 7cecb8514214f094dae43b7c8e9076d9, type: 3}
-  maxHealth: 10
+  maxHealth: 100
   regenerationRate: 2
   movementSpeed: 8
   might: 1

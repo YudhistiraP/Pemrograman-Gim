@@ -19,4 +19,6 @@ MonoBehaviour:
   pierce: 0
   level: 1
   nextLevelPrefab: {fileID: 62253044414192585, guid: 1f7b77a3df0fa614181a6b50b2d2b8cc, type: 3}
+  name: Knife
+  description: Throws knife at the direction you are moving
   icon: {fileID: 1180039066068472714, guid: ef28197fe6c31b648952e2cb7e82cbb9, type: 3}

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Demon Enemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyScriptableObject
   moveSpeed: 3
-  maxHealth: 50
+  maxHealth: 10
   damage: 10

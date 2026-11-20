@@ -15,4 +15,6 @@ MonoBehaviour:
   multiplier: 100
   level: 1
   nextLevelPrefab: {fileID: 4350582997054069844, guid: 244c7f2d468c80641a16a40fd1f79fc9, type: 3}
+  name: Seed Of Might
+  description: Increase damage dealt by all weapons
   icon: {fileID: -892559366, guid: a5c9c385e827a3848b6481be69b369b3, type: 3}

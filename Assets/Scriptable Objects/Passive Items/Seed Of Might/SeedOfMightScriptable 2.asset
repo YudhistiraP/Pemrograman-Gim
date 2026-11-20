@@ -15,4 +15,6 @@ MonoBehaviour:
   multiplier: 200
   level: 2
   nextLevelPrefab: {fileID: 0}
+  name: Seed Of Might Lvl 2
+  description: More Might!!!
   icon: {fileID: -892559366, guid: a5c9c385e827a3848b6481be69b369b3, type: 3}

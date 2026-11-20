@@ -19,4 +19,6 @@ MonoBehaviour:
   pierce: -1
   level: 1
   nextLevelPrefab: {fileID: 3234597139656787497, guid: 2ed0ddc029034b74a9c190666390bde6, type: 3}
+  name: Immolation
+  description: Deal damage to nearby enemies
   icon: {fileID: -9055209025805820190, guid: 80621c8358bf638428a0af6f158fb06b, type: 3}
