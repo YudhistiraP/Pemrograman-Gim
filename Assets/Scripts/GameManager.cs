@@ -215,7 +215,7 @@ public class GameManager : MonoBehaviour
 
         if(stopwatch >= timeLimit)
         {
-            GameOver();
+            playerObject.SendMessage("Die");
         }
     }
 

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 175fb172b7711dc49b13f32122159a83, type: 3}
   m_Name: BootsOfSpeedScriptable
   m_EditorClassIdentifier: Assembly-CSharp::PassiveItemScriptableObject
-  multiplier: 50
+  multiplier: 10
   level: 1
   nextLevelPrefab: {fileID: 5854158522788773361, guid: 0032abe14649e4f41898c4477c6c9f0d, type: 3}
   name: Boots Of Speed

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 175fb172b7711dc49b13f32122159a83, type: 3}
   m_Name: SeedOfMightScriptable
   m_EditorClassIdentifier: Assembly-CSharp::PassiveItemScriptableObject
-  multiplier: 100
+  multiplier: 15
   level: 1
   nextLevelPrefab: {fileID: 4350582997054069844, guid: 244c7f2d468c80641a16a40fd1f79fc9, type: 3}
   name: Seed Of Might

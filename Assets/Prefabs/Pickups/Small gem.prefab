@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -1825627344757698942}
   - component: {fileID: 8346016467729354837}
   - component: {fileID: 4025707018780003288}
+  - component: {fileID: -1332838760650106660}
   m_Layer: 0
   m_Name: Small gem
   m_TagString: Untagged
@@ -143,7 +144,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 092443a4e7118af44abf0698d1261d7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceGem
-  experienceAmount: 100
+  experienceAmount: 40
 --- !u!50 &4025707018780003288
 Rigidbody2D:
   serializedVersion: 5
@@ -171,3 +172,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &-1332838760650106660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8036979104228437810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee003b6e9d546204da32b10ec9ea8e54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BobbingAnimation
+  frequency: 3
+  magnitude: 0.1
+  direction: {x: 0, y: 1, z: 0}

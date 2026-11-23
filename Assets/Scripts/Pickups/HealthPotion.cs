@@ -1,10 +1,19 @@
 using UnityEngine;
 
-public class HealthPotion : Pickup, ICollectible
+public class HealthPotion : Pickup
 {
     public int healthRestore;
-    public void Collect()
+    public override void Collect()
     {
+        if (isCollected)
+        {
+            return;
+        }
+        else
+        {
+            base.Collect();
+        }
+
         PlayerStats player = FindAnyObjectByType<PlayerStats>();
         player.RestoreHealth(healthRestore);
         
