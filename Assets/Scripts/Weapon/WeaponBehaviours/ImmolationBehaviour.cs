@@ -72,7 +72,7 @@ public class ImmolationBehaviour : MeleeWeaponBehaviour
 
         while (enemy != null && markedEnemies.ContainsKey(enemy))
         {
-            enemy.TakeDamage(GetCurrentDamage());
+            enemy.TakeDamage(GetCurrentDamage(),transform.position);
             yield return wait;
         }
 

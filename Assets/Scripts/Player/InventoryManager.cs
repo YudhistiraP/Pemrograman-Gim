@@ -14,6 +14,7 @@ public class InventoryManager : MonoBehaviour
     public int[] itemLevels = new int[6];
     public List<Image> itemUISlots = new List<Image>(6);
 
+
     [System.Serializable]
     public class WeaponUpgrade
     {
@@ -42,6 +43,8 @@ public class InventoryManager : MonoBehaviour
     public List<WeaponUpgrade> weaponUpgradeOptions = new List<WeaponUpgrade>();
     public List<ItemUpgrade> itemUpgradeOptions = new List<ItemUpgrade>();
     public List<UpgradeUI> upgradeUIOptions = new List<UpgradeUI>();
+
+    public List<WeaponEvolutionBlueprint> weaponEvolutions = new List<WeaponEvolutionBlueprint>();
 
     PlayerStats player;
     private void Start()
@@ -269,4 +272,72 @@ public class InventoryManager : MonoBehaviour
         ui.upgradeNameDisplay.transform.parent.gameObject.SetActive(true);
     }
 
+    public List<WeaponEvolutionBlueprint> GetPossibleEvolutions()
+    {
+        List<WeaponEvolutionBlueprint> possibleEvolutions = new List<WeaponEvolutionBlueprint>();
+
+        foreach (WeaponController weapon in weaponSlots)
+        {
+            if (weapon != null)
+            {
+                foreach (PassiveItem catalyst in itemSlots)
+                {
+                    if (catalyst != null)
+                    {
+                        foreach (WeaponEvolutionBlueprint evolution in weaponEvolutions)
+                        {
+                            if(weapon.weaponData.Level >= evolution.baseWeaponData.Level && catalyst.passiveItemData.Level>= evolution.catalystItemData.Level)
+                            {
+                                possibleEvolutions.Add(evolution);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return possibleEvolutions;
+    }
+
+    public void EvolveWeapon(WeaponEvolutionBlueprint evolution)
+    {
+        for (int weaponSlotIndex = 0; weaponSlotIndex < weaponSlots.Count; weaponSlotIndex++)
+        {
+            WeaponController weapon = weaponSlots[weaponSlotIndex];
+
+            if (!weapon)
+            {
+                continue;
+            }
+
+            for (int catalstSlotIndex = 0; catalstSlotIndex < itemSlots.Count; catalstSlotIndex++)
+            {
+                PassiveItem catalyst = itemSlots[catalstSlotIndex];
+                if (!catalyst)
+                {
+                    continue;
+                }
+
+                if(weapon && catalyst && 
+                   weapon.weaponData.Level >= evolution.baseWeaponData.Level && 
+                   catalyst.passiveItemData.Level >= evolution.catalystItemData.Level)
+                {
+                    GameObject evolvedWeapon = Instantiate(evolution.evolvedWeapon, transform.position, Quaternion.identity);
+                    WeaponController evolvedWeaponController = evolvedWeapon.GetComponent<WeaponController>();
+
+                    evolvedWeapon.transform.SetParent(transform);
+                    AddWeapon(weaponSlotIndex, evolvedWeaponController);
+                    Destroy(weapon.gameObject);
+
+                    weaponLevels[weaponSlotIndex] = evolvedWeaponController.weaponData.Level;
+                    weaponUISlots[weaponSlotIndex].sprite = evolvedWeaponController.weaponData.Icon;
+
+                    weaponUpgradeOptions.RemoveAt(evolvedWeaponController.weaponData.EvolvedUpgradeToRemove);
+
+                    Debug.Log("Evolved");
+
+                    return;
+                }
+            }
+        }
+    }
 }

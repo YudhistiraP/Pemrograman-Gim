@@ -37,7 +37,7 @@ public class MeleeWeaponBehaviour : MonoBehaviour
 
             if (enemy != null)
             {
-                enemy.TakeDamage(GetCurrentDamage());
+                enemy.TakeDamage(GetCurrentDamage(),transform.position);
             }
         }
         else if (collision.CompareTag("Prop"))

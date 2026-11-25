@@ -7,14 +7,21 @@ public class BobbingAnimation : MonoBehaviour
     public Vector3 direction;
     Vector3 initialPosition;
 
+    Pickup pickup;
+
     void Start()
     {
+        pickup = GetComponent<Pickup>();
         initialPosition = transform.position;
     }
 
     void Update()
     {
-        transform.position = initialPosition + direction * Mathf.Sin(Time.time * frequency) * magnitude;
+        if(pickup && !pickup.isCollected)
+        {
+            transform.position = initialPosition + direction * Mathf.Sin(Time.time * frequency) * magnitude;
+        }
+        
     }
 
 }

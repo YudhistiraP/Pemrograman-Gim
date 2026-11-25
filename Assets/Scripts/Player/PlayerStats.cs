@@ -17,6 +17,8 @@ public class PlayerStats : MonoBehaviour
     float currentRegenerationRate;    
     float currentMagnet;
 
+
+    public ParticleSystem damageEffect;
     #region Current Stats Properties
     public float CurrentHealth
     {
@@ -145,8 +147,6 @@ public class PlayerStats : MonoBehaviour
     public Image expBar;
     public TextMeshProUGUI levelText;
 
-    public GameObject secondWeaponTest;
-    public GameObject firstItemTest, secondItemTest;
 
     private void Awake()
     {
@@ -237,6 +237,9 @@ public class PlayerStats : MonoBehaviour
         if(!isInvincible)
         {
             CurrentHealth -= dmg;
+
+            if (damageEffect) Instantiate(damageEffect, transform.position, Quaternion.identity);
+
             invincibilityTimer = invincibilityDuration;
             isInvincible = true;
 

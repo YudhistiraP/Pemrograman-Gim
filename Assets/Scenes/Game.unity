@@ -310,9 +310,9 @@ RectTransform:
   - {fileID: 195314628}
   m_Father: {fileID: 352299183}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 125, y: -121.5}
   m_SizeDelta: {x: 230, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &70734004
@@ -1996,9 +1996,9 @@ RectTransform:
   - {fileID: 426487606}
   m_Father: {fileID: 352299183}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 125, y: -159.5}
   m_SizeDelta: {x: 230, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &344762696
@@ -3141,7 +3141,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 3
+  orthographic size: 5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -3662,6 +3662,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   characterData: {fileID: 0}
+  damageEffect: {fileID: 5637565352563293150, guid: 8530dc39b804c6a489dd21b1b3c120c8, type: 3}
   experience: 0
   level: 1
   experienceCap: 0
@@ -3678,9 +3679,6 @@ MonoBehaviour:
   healthBar: {fileID: 1079482238}
   expBar: {fileID: 1760436179}
   levelText: {fileID: 1081425686}
-  secondWeaponTest: {fileID: 3234597139656787497, guid: e86480544476a6b41bb437620d8e4a57, type: 3}
-  firstItemTest: {fileID: 5854158522788773361, guid: c876b38a4fa81ab468c344f7393cbd95, type: 3}
-  secondItemTest: {fileID: 4350582997054069844, guid: d68a683e4b5b42f468dac8032056eb5f, type: 3}
 --- !u!114 &608880871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3754,6 +3752,7 @@ MonoBehaviour:
     upgradeDescriptionDisplay: {fileID: 1932280123}
     upgradeIcon: {fileID: 95946051}
     upgradeButton: {fileID: 426487607}
+  weaponEvolutions: []
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -5126,9 +5125,9 @@ RectTransform:
   - {fileID: 1463722968}
   m_Father: {fileID: 352299183}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 125, y: -83.5}
   m_SizeDelta: {x: 230, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1028551165
@@ -7556,6 +7555,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   currentState: 0
   previousState: 0
+  damageTextCanvas: {fileID: 1240771922}
+  textFontSize: 20
+  textFont: {fileID: 0}
+  referenceCamera: {fileID: 0}
   pauseScreen: {fileID: 1496349934}
   resultScreen: {fileID: 1977209181}
   levelUpScreen: {fileID: 1775340018}
@@ -8759,7 +8762,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1775340019
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10181,9 +10184,9 @@ RectTransform:
   - {fileID: 1110334485}
   m_Father: {fileID: 352299183}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 125, y: -45.5}
   m_SizeDelta: {x: 230, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2006975376
@@ -10892,6 +10895,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2143338798}
   m_CullTransparentMesh: 1
+--- !u!1001 &2167020966591474112
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.56
+      objectReference: {fileID: 0}
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1259289595058721520, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5806354530410162812, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
+      propertyPath: m_Name
+      value: anvil
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d96dfc4559e63204b89ba23a3c806d49, type: 3}
 --- !u!1001 &5451330851741257902
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11128,3 +11188,4 @@ SceneRoots:
   - {fileID: 1240771923}
   - {fileID: 1212985422}
   - {fileID: 1530850307}
+  - {fileID: 2167020966591474112}

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Pickup : MonoBehaviour, ICollectible
 {
-    protected bool isCollected = false;
+    public bool isCollected = false;
 
     public virtual void Collect()
     {

@@ -194,6 +194,9 @@ MonoBehaviour:
   currentDamage: 0
   currentMoveSpeed: 0
   despawnDistance: 20
+  damageColor: {r: 1, g: 0, b: 0, a: 1}
+  damageFlashDuration: 0.2
+  deathFadeTime: 0.6
 --- !u!114 &-5719951016853699330
 MonoBehaviour:
   m_ObjectHideFlags: 0

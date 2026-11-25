@@ -15,10 +15,11 @@ MonoBehaviour:
   prefab: {fileID: 575111934619975900, guid: 0165072b5b1b33a4291817893be217c5, type: 3}
   damage: 8
   speed: 0
-  cooldownDuration: 0.5
+  cooldownDuration: 2
   pierce: -1
   level: 2
   nextLevelPrefab: {fileID: 0}
   name: Immolation Lvl 2
   description: Increased damage by 3
   icon: {fileID: -9055209025805820190, guid: 80621c8358bf638428a0af6f158fb06b, type: 3}
+  evolvedUpgradeToRemove: 0
