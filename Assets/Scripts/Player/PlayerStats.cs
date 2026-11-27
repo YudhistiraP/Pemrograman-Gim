@@ -253,6 +253,10 @@ public class PlayerStats : MonoBehaviour
         
     }
 
+    public void RecalculateStats()
+    {
+
+    }
     public void Die()
     {
 
