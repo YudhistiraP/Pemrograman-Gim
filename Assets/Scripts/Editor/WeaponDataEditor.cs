@@ -21,7 +21,7 @@ public class WeaponDataEditor : Editor
        List<string> subTypeString = subTypes.Select(t => t.Name).ToList();
        subTypeString.Insert(0, "None");
        weaponSubtypes = subTypeString.ToArray();
-       selectedWeaponSubtype = Math.Max(0, Array.IndexOf(weaponSubtypes, weaponData.behavior));
+       selectedWeaponSubtype = Math.Max(0, Array.IndexOf(weaponSubtypes, weaponData.behaviour));
     }
 
     public override void OnInspectorGUI()
@@ -29,7 +29,7 @@ public class WeaponDataEditor : Editor
         selectedWeaponSubtype = EditorGUILayout.Popup("Behavior", Math.Max(0, selectedWeaponSubtype), weaponSubtypes);
         if (selectedWeaponSubtype > 0)
         {
-            weaponData.behavior = weaponSubtypes[selectedWeaponSubtype].ToString();
+            weaponData.behaviour = weaponSubtypes[selectedWeaponSubtype].ToString();
             EditorUtility.SetDirty(weaponData);
             DrawDefaultInspector();
         }

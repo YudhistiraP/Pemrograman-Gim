@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PassiveData", menuName = "2D Top-down Rogue-like/PassiveData")]
+[CreateAssetMenu(fileName = "PassiveData", menuName = "2D Top-Down Rogue-Like/PassiveData")]
 public class PassiveData : ItemData
 {
     public Passive.Modifier baseStats;

@@ -12,13 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83f15081641363e4bad2185bf2b85b69, type: 3}
   m_Name: Dagger
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  icon: {fileID: 0}
-  maxLevel: 0
-  behavior: 
+  icon: {fileID: 8039459880111835733, guid: ef28197fe6c31b648952e2cb7e82cbb9, type: 3}
+  maxLevel: 3
+  evolutionData:
+  - name: 
+    condition: 0
+    consumes: 0
+    evolutionLevel: 0
+    catalyst: []
+    outcome:
+      itemType: {fileID: 0}
+      level: 0
+  behaviour: ProjectileWeapon
   baseStats:
-    name: 
-    description: 
-    projectilePrefab: {fileID: 0}
+    name: Dagger
+    description: Throws dagger in front of you
+    projectilePrefab: {fileID: -4971360564792640889, guid: f7cbb95e406c33a4889ff8a29c617202, type: 3}
     hitEffect: {fileID: 0}
     spawnVariance:
       serializedVersion: 2
@@ -26,16 +35,58 @@ MonoBehaviour:
       y: 0
       width: 0
       height: 0
-    lifespan: 0
-    damage: 0
-    damageVariance: 0
-    area: 0
-    speed: 0
-    cooldown: 0
-    projectileInterval: 0
-    knockback: 0
-    number: 0
-    piercing: 0
-    maxInstances: 0
-  linearGrowth: []
+    lifespan: 3
+    damage: 10
+    damageVariance: 2
+    area: 1
+    speed: 10
+    cooldown: 1.5
+    projectileInterval: 0.1
+    knockback: 2
+    number: 1
+    piercing: 3
+    maxInstances: 50
+  linearGrowth:
+  - name: Dagger
+    description: Increased Damage by 2
+    projectilePrefab: {fileID: -4971360564792640889, guid: f7cbb95e406c33a4889ff8a29c617202, type: 3}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 3
+    damage: 12
+    damageVariance: 2
+    area: 1
+    speed: 10
+    cooldown: 1.5
+    projectileInterval: 0.1
+    knockback: 2
+    number: 1
+    piercing: 3
+    maxInstances: 50
+  - name: Dagger
+    description: Increased Count by 1
+    projectilePrefab: {fileID: -4971360564792640889, guid: f7cbb95e406c33a4889ff8a29c617202, type: 3}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 3
+    damage: 12
+    damageVariance: 2
+    area: 1
+    speed: 10
+    cooldown: 1.5
+    projectileInterval: 0.1
+    knockback: 2
+    number: 2
+    piercing: 3
+    maxInstances: 50
   randomGrowth: []

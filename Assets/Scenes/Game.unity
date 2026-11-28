@@ -3411,6 +3411,7 @@ GameObject:
   - component: {fileID: 608880869}
   - component: {fileID: 608880870}
   - component: {fileID: 608880871}
+  - component: {fileID: 608880872}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -3661,7 +3662,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 912a58a62ee2f85488dcef857f507b04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  characterData: {fileID: 0}
+  baseStats:
+    maxHealth: 0
+    recovery: 0
+    moveSpeed: 0
+    might: 0
+    speed: 0
+    magnet: 0
+  actualStats:
+    maxHealth: 0
+    recovery: 0
+    moveSpeed: 0
+    might: 0
+    speed: 0
+    magnet: 0
   damageEffect: {fileID: 5637565352563293150, guid: 8530dc39b804c6a489dd21b1b3c120c8, type: 3}
   experience: 0
   level: 1
@@ -3675,7 +3689,7 @@ MonoBehaviour:
     endLevel: 5
     experienceCapIncrease: 200
   weaponIndex: 0
-  itemIndex: 0
+  passiveItemIndex: 0
   healthBar: {fileID: 1079482238}
   expBar: {fileID: 1760436179}
   levelText: {fileID: 1081425686}
@@ -3686,7 +3700,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 608880860}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd6a721c9496d704a84e63f4e0aef650, type: 3}
   m_Name: 
@@ -3753,6 +3767,47 @@ MonoBehaviour:
     upgradeIcon: {fileID: 95946051}
     upgradeButton: {fileID: 426487607}
   weaponEvolutions: []
+--- !u!114 &608880872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608880860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07c3906c688abb24c887dffddff0da9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  weaponSlots:
+  - item: {fileID: 0}
+    image: {fileID: 1215604495}
+  - item: {fileID: 0}
+    image: {fileID: 1487905886}
+  - item: {fileID: 0}
+    image: {fileID: 1928054567}
+  - item: {fileID: 0}
+    image: {fileID: 426727940}
+  - item: {fileID: 0}
+    image: {fileID: 185821958}
+  - item: {fileID: 0}
+    image: {fileID: 322382630}
+  passiveSlots:
+  - item: {fileID: 0}
+    image: {fileID: 1847634410}
+  - item: {fileID: 0}
+    image: {fileID: 1251675835}
+  - item: {fileID: 0}
+    image: {fileID: 1439280809}
+  - item: {fileID: 0}
+    image: {fileID: 1434787326}
+  - item: {fileID: 0}
+    image: {fileID: 902969778}
+  - item: {fileID: 0}
+    image: {fileID: 57907165}
+  availableWeapons: []
+  availablePassives: []
+  upgradeUIOptions: []
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0

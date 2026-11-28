@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-[CreateAssetMenu(fileName = "Weapon Data", menuName = "2D Top-Down Rogue-Like/Weapon Data")]
+[CreateAssetMenu(fileName = "WeaponData", menuName = "2D Top-Down Rogue-Like/Weapon Data")]
 public class WeaponData : ItemData
 {
     

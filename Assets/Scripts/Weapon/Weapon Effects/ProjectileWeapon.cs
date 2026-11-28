@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class ProjectileWeapon : Weapon
@@ -7,17 +8,34 @@ public class ProjectileWeapon : Weapon
 
     protected override void Update()
     {
-        base.Update();
-        if (currentAttackInterval > 0)
+        // Cooldown utama tetap berjalan.
+        currentCooldown -= Time.deltaTime;
+
+        // Jika masih ada projectile dalam satu rangkaian serangan.
+        if (currentAttackCount > 0)
         {
             currentAttackInterval -= Time.deltaTime;
-            if (currentAttackInterval <= 0) Attack(currentAttackCount);
+
+            if (currentAttackInterval <= 0)
+            {
+                Attack(currentAttackCount);
+            }
+
+            return;
+        }
+
+        // Mulai serangan baru jika cooldown selesai.
+        if (currentCooldown <= 0)
+        {
+            Attack(currentStats.number);
         }
     }
 
     public override bool CanAttack()
     {
-        if (currentAttackCount > 0) return true;
+        if (currentAttackCount > 0)
+            return true;
+
         return base.CanAttack();
     }
 
@@ -25,28 +43,42 @@ public class ProjectileWeapon : Weapon
     {
         if (!currentStats.projectilePrefab)
         {
-            Debug.LogWarning(string.Format("Projectile prefab has not been assigned for {0}", name));
-            currentCooldown = data.baseStats.cooldown;
+            Debug.LogWarning(
+                $"Projectile prefab has not been assigned for {name}"
+            );
+
+            currentCooldown = currentStats.cooldown;
             return false;
         }
 
-        if (!CanAttack()) return false;
+        // Periksa apakah ini tembakan pertama atau tembakan lanjutan.
+        bool isFollowUpShot = currentAttackCount > 0;
+
+        // Tembakan pertama harus menggunakan cooldown utama.
+        // Tembakan lanjutan tidak perlu mengatur ulang cooldown.
+        if (!isFollowUpShot)
+        {
+            if (!base.Attack(attackCount))
+                return false;
+        }
 
         float spawnAngle = GetSpawnAngle();
 
         Projectile prefab = Instantiate(
             currentStats.projectilePrefab,
-            owner.transform.position + (Vector3)GetSpawnOffset(spawnAngle), 
+            owner.transform.position + (Vector3)GetSpawnOffset(spawnAngle),
             Quaternion.Euler(0, 0, spawnAngle)
         );
 
         prefab.weapon = this;
         prefab.owner = owner;
 
-        if (attackCount > 0)
+        // Atur jumlah projectile yang masih harus ditembakkan.
+        currentAttackCount = Mathf.Max(0, attackCount - 1);
+
+        if (currentAttackCount > 0)
         {
-            currentAttackCount = attackCount;
-            currentAttackInterval = data.baseStats.projectileInterval;
+            currentAttackInterval = currentStats.projectileInterval;
         }
 
         return true;
@@ -54,14 +86,23 @@ public class ProjectileWeapon : Weapon
 
     protected virtual float GetSpawnAngle()
     {
-        return Mathf.Atan2(movement.lastMovedVector.y, movement.lastMovedVector.x) * Mathf.Rad2Deg;
+        return Mathf.Atan2(
+            movement.lastMovedVector.y,
+            movement.lastMovedVector.x
+        ) * Mathf.Rad2Deg;
     }
 
     protected virtual Vector2 GetSpawnOffset(float spawnAngle = 0)
     {
         return Quaternion.Euler(0, 0, spawnAngle) * new Vector2(
-            Random.Range(currentStats.spawnVariance.xMin, currentStats.spawnVariance.xMax),
-            Random.Range(currentStats.spawnVariance.yMin, currentStats.spawnVariance.yMax)
+            Random.Range(
+                currentStats.spawnVariance.xMin,
+                currentStats.spawnVariance.xMax
+            ),
+            Random.Range(
+                currentStats.spawnVariance.yMin,
+                currentStats.spawnVariance.yMax
+            )
         );
     }
 }

@@ -2,31 +2,35 @@ using UnityEngine;
 
 public class Anvil : MonoBehaviour
 {
-    InventoryManager inventory;
-
-    void Start()
-    {
-        inventory = FindAnyObjectByType<InventoryManager>();
-    }
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        PlayerInventory p = collision.GetComponent<PlayerInventory>();
+        if (p)
         {
-            UseAnvil();
+            bool randomBool = Random.Range(0, 2) == 0;
+
+            UseAnvil(p, randomBool);
             Destroy(gameObject);
         }
     }
 
-    public void UseAnvil()
+    public void UseAnvil(PlayerInventory inventory, bool isHigherTier)
     {
-        if(inventory.GetPossibleEvolutions().Count <= 0)
+        foreach (PlayerInventory.Slot s in inventory.weaponSlots)
         {
-            Debug.Log("No evolution");
-            return;
+            Weapon w = s.item as Weapon;
+            if (w.data.evolutionData == null) continue;
+
+            foreach (ItemData.Evolution e in w.data.evolutionData)
+            {
+                if(e.condition == ItemData.Evolution.Condition.anvil)
+                {
+                    bool attempt = w.AttemptEvolution(e,0);
+                    if (attempt) return;
+                }
+            }
+
         }
-        WeaponEvolutionBlueprint toEvolve = inventory.GetPossibleEvolutions()[Random.Range(0, inventory.GetPossibleEvolutions().Count)];
-        inventory.EvolveWeapon(toEvolve);
     }
 }
 
