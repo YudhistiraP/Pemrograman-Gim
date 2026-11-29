@@ -28,6 +28,7 @@ MonoBehaviour:
     name: Dagger
     description: Throws dagger in front of you
     projectilePrefab: {fileID: -4971360564792640889, guid: f7cbb95e406c33a4889ff8a29c617202, type: 3}
+    auraPrefab: {fileID: 0}
     hitEffect: {fileID: 0}
     spawnVariance:
       serializedVersion: 2
@@ -50,6 +51,7 @@ MonoBehaviour:
   - name: Dagger
     description: Increased Damage by 2
     projectilePrefab: {fileID: -4971360564792640889, guid: f7cbb95e406c33a4889ff8a29c617202, type: 3}
+    auraPrefab: {fileID: 0}
     hitEffect: {fileID: 0}
     spawnVariance:
       serializedVersion: 2
@@ -71,6 +73,7 @@ MonoBehaviour:
   - name: Dagger
     description: Increased Count by 1
     projectilePrefab: {fileID: -4971360564792640889, guid: f7cbb95e406c33a4889ff8a29c617202, type: 3}
+    auraPrefab: {fileID: 0}
     hitEffect: {fileID: 0}
     spawnVariance:
       serializedVersion: 2

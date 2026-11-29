@@ -212,4 +212,4 @@ MonoBehaviour:
   drops:
   - name: Small gem
     prefab: {fileID: 8036979104228437810, guid: 6bc2151d1fe1d664e8a9dc903cb3c32a, type: 3}
-    dropRate: 50
+    dropRate: 100

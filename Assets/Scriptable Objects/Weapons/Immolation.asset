@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83f15081641363e4bad2185bf2b85b69, type: 3}
+  m_Name: Immolation
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  icon: {fileID: 3471125685148567690, guid: 6a6e3817564dd5748943b505a2efd4d1, type: 3}
+  maxLevel: 3
+  evolutionData: []
+  behaviour: AuraWeapon
+  baseStats:
+    name: Immolation
+    description: Deals damage to enemy inside the area
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 3396304777191554400, guid: 66e7367e48248e744b7e69fe40fbd224, type: 3}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 5
+    damageVariance: 1
+    area: 1
+    speed: 0
+    cooldown: 1.5
+    projectileInterval: 0
+    knockback: 1
+    number: 1
+    piercing: 0
+    maxInstances: 50
+  linearGrowth:
+  - name: Immolation
+    description: Increease damage by 3
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 3396304777191554400, guid: 66e7367e48248e744b7e69fe40fbd224, type: 3}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 8
+    damageVariance: 1
+    area: 1
+    speed: 0
+    cooldown: 1.5
+    projectileInterval: 0
+    knockback: 1
+    number: 1
+    piercing: 0
+    maxInstances: 50
+  - name: Immolation
+    description: Increease area by 50%
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 3396304777191554400, guid: 66e7367e48248e744b7e69fe40fbd224, type: 3}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 8
+    damageVariance: 1
+    area: 1.5
+    speed: 0
+    cooldown: 1.5
+    projectileInterval: 0
+    knockback: 1
+    number: 1
+    piercing: 0
+    maxInstances: 50
+  randomGrowth: []
