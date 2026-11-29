@@ -253,7 +253,7 @@ public class PlayerInventory : MonoBehaviour
     {
         List<WeaponData> availableWeaponUpgrades = new List<WeaponData>(availableWeapons);
         List<PassiveData> availablePassiveItemUpgrades = new List<PassiveData>(availablePassives);
-
+        Debug.Log("applyupgrade terpanggil");
         foreach (UpgradeUI upgradeOption in upgradeUIOptions)
         {
             int upgradeType;
@@ -297,6 +297,7 @@ public class PlayerInventory : MonoBehaviour
                             upgradeOption.upgradeNameDisplay.text = nextLevel.name;
                             upgradeOption.upgradeIcon.sprite = chosenWeaponUpgrade.icon;
                             isLevelUp = true;
+                            Debug.Log("Upgrade terpilih: " + chosenWeaponUpgrade.name);
                             break;
 
                         }
@@ -307,6 +308,7 @@ public class PlayerInventory : MonoBehaviour
                         upgradeOption.upgradeDescriptionDisplay.text = chosenWeaponUpgrade.baseStats.description;
                         upgradeOption.upgradeNameDisplay.text = chosenWeaponUpgrade.baseStats.name;
                         upgradeOption.upgradeIcon.sprite = chosenWeaponUpgrade.icon;
+                        Debug.Log("Upgrade terpilih: " + chosenWeaponUpgrade.name);
                     }
                 }
             }
@@ -337,6 +339,7 @@ public class PlayerInventory : MonoBehaviour
                             upgradeOption.upgradeNameDisplay.text = nextLevel.name;
                             upgradeOption.upgradeIcon.sprite = chosenPassiveUpgrade.icon;
                             isLevelUp = true;
+                            Debug.Log("Upgrade terpilih: " + chosenPassiveUpgrade.name);
                             break;
 
                         }
@@ -347,6 +350,7 @@ public class PlayerInventory : MonoBehaviour
                         upgradeOption.upgradeDescriptionDisplay.text = chosenPassiveUpgrade.baseStats.description;
                         upgradeOption.upgradeNameDisplay.text = chosenPassiveUpgrade.baseStats.name;
                         upgradeOption.upgradeIcon.sprite = chosenPassiveUpgrade.icon;
+                        Debug.Log("Upgrade terpilih: " + chosenPassiveUpgrade.name);
                     }
                 }
             }
@@ -363,7 +367,7 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    public void RemoveAndApllyUpgrades()
+    public void RemoveAndApplyUpgrades()
     {
         RemoveUpgradeOption();
         ApplyUpgradeOptions();

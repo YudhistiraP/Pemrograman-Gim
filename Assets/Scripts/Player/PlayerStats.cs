@@ -277,7 +277,16 @@ public class PlayerStats : MonoBehaviour
         {
             CurrentHealth -= dmg;
 
-            if (damageEffect) Destroy(Instantiate(damageEffect, transform.position, Quaternion.identity),5f);
+            if (damageEffect)
+            {
+                ParticleSystem effect = Instantiate(
+                    damageEffect,
+                    transform.position,
+                    Quaternion.identity
+                );
+
+                Destroy(effect.gameObject, 5f);
+            }
 
             invincibilityTimer = invincibilityDuration;
             isInvincible = true;

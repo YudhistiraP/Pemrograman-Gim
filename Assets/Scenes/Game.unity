@@ -3410,7 +3410,6 @@ GameObject:
   - component: {fileID: 608880867}
   - component: {fileID: 608880869}
   - component: {fileID: 608880870}
-  - component: {fileID: 608880871}
   - component: {fileID: 608880872}
   m_Layer: 0
   m_Name: Player
@@ -3693,80 +3692,6 @@ MonoBehaviour:
   healthBar: {fileID: 1079482238}
   expBar: {fileID: 1760436179}
   levelText: {fileID: 1081425686}
---- !u!114 &608880871
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 608880860}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd6a721c9496d704a84e63f4e0aef650, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
-  weaponSlots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  weaponLevels: 000000000000000000000000000000000000000000000000i
-  weaponUISlots:
-  - {fileID: 1215604495}
-  - {fileID: 1487905886}
-  - {fileID: 1928054567}
-  - {fileID: 426727940}
-  - {fileID: 185821958}
-  - {fileID: 322382630}
-  itemSlots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  itemLevels: 000000000000000000000000000000000000000000000000i
-  itemUISlots:
-  - {fileID: 1847634410}
-  - {fileID: 1251675835}
-  - {fileID: 1439280809}
-  - {fileID: 1434787326}
-  - {fileID: 902969778}
-  - {fileID: 57907165}
-  weaponUpgradeOptions:
-  - weaponUpgradeIndex: 0
-    initialWeapon: {fileID: 62253044414192585, guid: 7cecb8514214f094dae43b7c8e9076d9, type: 3}
-    weaponData: {fileID: 11400000, guid: 08154ae1c4379a647905bb9062bb88fc, type: 2}
-  - weaponUpgradeIndex: 1
-    initialWeapon: {fileID: 3234597139656787497, guid: e86480544476a6b41bb437620d8e4a57, type: 3}
-    weaponData: {fileID: 11400000, guid: 06a2e48b6723c584d88ac45f48f64e0e, type: 2}
-  itemUpgradeOptions:
-  - itemUpgradeIndex: 0
-    initialItem: {fileID: 5854158522788773361, guid: c876b38a4fa81ab468c344f7393cbd95, type: 3}
-    itemData: {fileID: 11400000, guid: 114a711320113fa4fa8c7117e45c9e7e, type: 2}
-  - itemUpgradeIndex: 1
-    initialItem: {fileID: 4350582997054069844, guid: d68a683e4b5b42f468dac8032056eb5f, type: 3}
-    itemData: {fileID: 11400000, guid: 0601b5e698cdc914394b1c0793d97c19, type: 2}
-  upgradeUIOptions:
-  - upgradeNameDisplay: {fileID: 243223735}
-    upgradeDescriptionDisplay: {fileID: 1946210758}
-    upgradeIcon: {fileID: 974108440}
-    upgradeButton: {fileID: 1110334486}
-  - upgradeNameDisplay: {fileID: 852114036}
-    upgradeDescriptionDisplay: {fileID: 1626882832}
-    upgradeIcon: {fileID: 1593064805}
-    upgradeButton: {fileID: 1463722969}
-  - upgradeNameDisplay: {fileID: 1617961333}
-    upgradeDescriptionDisplay: {fileID: 623358515}
-    upgradeIcon: {fileID: 1418787148}
-    upgradeButton: {fileID: 195314629}
-  - upgradeNameDisplay: {fileID: 101063290}
-    upgradeDescriptionDisplay: {fileID: 1932280123}
-    upgradeIcon: {fileID: 95946051}
-    upgradeButton: {fileID: 426487607}
-  weaponEvolutions: []
 --- !u!114 &608880872
 MonoBehaviour:
   m_ObjectHideFlags: 0
