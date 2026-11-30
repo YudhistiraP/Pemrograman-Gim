@@ -17,30 +17,30 @@ MonoBehaviour:
   evolutionData: []
   baseStats:
     name: Boots Of Speed
-    description: Increase Move Speed by 15%
+    description: Increase Move Speed by 1
     boosts:
       maxHealth: 0
       recovery: 0
-      moveSpeed: 15
+      moveSpeed: 1
       might: 0
       speed: 0
       magnet: 0
   growth:
-  - name: Boots Of Speed
-    description: Increase Move Speed by 25%
+  - name: Boots Of Speed lv 2
+    description: Increase Move Speed by 2
     boosts:
       maxHealth: 0
       recovery: 0
-      moveSpeed: 0
+      moveSpeed: 2
       might: 0
       speed: 0
       magnet: 0
   - name: Boots Of Speed
-    description: Increase Move Speed by 35%
+    description: Increase Move Speed by 3
     boosts:
       maxHealth: 0
       recovery: 0
-      moveSpeed: 0
+      moveSpeed: 3
       might: 0
       speed: 0
       magnet: 0

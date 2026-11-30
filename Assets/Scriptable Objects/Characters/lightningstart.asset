@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 042a088fb3bd86e4b8ca8448d636dfa9, type: 3}
-  m_Name: CharacterData
+  m_Name: lightningstart
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   icon: {fileID: 4723107735738678597, guid: 02f2cad54bf6cdb4d8e1cda98a4d09fd, type: 3}
-  name: immolation start
-  startingWeapon: {fileID: 11400000, guid: b439f1ae2f53257479ea9504549c4f4a, type: 2}
+  name: The Knight
+  startingWeapon: {fileID: 11400000, guid: 57e0bc4241dc00641b9e6496cd2b5594, type: 2}
   stats:
-    maxHealth: 1000
-    recovery: 2
+    maxHealth: 100
+    recovery: 5
     moveSpeed: 8
     might: 1
     speed: 1
-    magnet: 30
+    magnet: 10

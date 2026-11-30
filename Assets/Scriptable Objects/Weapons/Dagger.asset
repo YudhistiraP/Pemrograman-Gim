@@ -48,7 +48,7 @@ MonoBehaviour:
     piercing: 3
     maxInstances: 50
   linearGrowth:
-  - name: Dagger
+  - name: Dagger lv 2
     description: Increased Damage by 2
     projectilePrefab: {fileID: -4971360564792640889, guid: f7cbb95e406c33a4889ff8a29c617202, type: 3}
     auraPrefab: {fileID: 0}
@@ -70,7 +70,7 @@ MonoBehaviour:
     number: 0
     piercing: 0
     maxInstances: 0
-  - name: Dagger
+  - name: Dagger lv 2
     description: Increased Count by 1
     projectilePrefab: {fileID: -4971360564792640889, guid: f7cbb95e406c33a4889ff8a29c617202, type: 3}
     auraPrefab: {fileID: 0}

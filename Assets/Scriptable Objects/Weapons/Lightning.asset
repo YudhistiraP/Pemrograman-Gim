@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83f15081641363e4bad2185bf2b85b69, type: 3}
   m_Name: Lightning
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  icon: {fileID: 0}
-  maxLevel: 1
+  icon: {fileID: 2253765697689686995, guid: ef28197fe6c31b648952e2cb7e82cbb9, type: 3}
+  maxLevel: 3
   evolutionData: []
   behaviour: LightningRingWeapon
   baseStats:
-    name: 
-    description: 
+    name: Lightning Rod
+    description: Spawn lightning bolts on random enemies per interval
     projectilePrefab: {fileID: 0}
     auraPrefab: {fileID: 0}
     hitEffect: {fileID: 2062031154417308220, guid: 618e2ea4cfa511c4593f1d9267d9bfb7, type: 3}
@@ -39,5 +39,49 @@ MonoBehaviour:
     number: 2
     piercing: 0
     maxInstances: 50
-  linearGrowth: []
+  linearGrowth:
+  - name: Lightning Rod lv 2
+    description: Spawn 2 more bolts
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 2062031154417308220, guid: 618e2ea4cfa511c4593f1d9267d9bfb7, type: 3}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 0
+    damageVariance: 0
+    area: 0
+    speed: 0
+    cooldown: 0
+    projectileInterval: 0
+    knockback: 0
+    number: 2
+    piercing: 0
+    maxInstances: 0
+  - name: Lightning Rod lv 2
+    description: Faster strikes
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 2062031154417308220, guid: 618e2ea4cfa511c4593f1d9267d9bfb7, type: 3}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 0
+    damageVariance: 0
+    area: 0
+    speed: 0
+    cooldown: -2
+    projectileInterval: 0
+    knockback: 0
+    number: 2
+    piercing: 0
+    maxInstances: 0
   randomGrowth: []

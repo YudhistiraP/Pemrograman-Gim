@@ -40,7 +40,7 @@ MonoBehaviour:
     piercing: 0
     maxInstances: 50
   linearGrowth:
-  - name: Immolation
+  - name: Immolation lv 2
     description: Increease damage by 3
     projectilePrefab: {fileID: 0}
     auraPrefab: {fileID: 3396304777191554400, guid: 66e7367e48248e744b7e69fe40fbd224, type: 3}
@@ -62,7 +62,7 @@ MonoBehaviour:
     number: 0
     piercing: 0
     maxInstances: 0
-  - name: Immolation
+  - name: Immolation lv 3
     description: Increease area by 50%
     projectilePrefab: {fileID: 0}
     auraPrefab: {fileID: 3396304777191554400, guid: 66e7367e48248e744b7e69fe40fbd224, type: 3}
