@@ -1,0 +1,496 @@
+fileFormatVersion: 2
+guid: 839b2ea996295bd4088b772b513fc8bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5011354466378443662
+    second: "The Dawn of Ruin \u2014 Logo_0"
+  - first:
+      213: -4109377387660964794
+    second: "The Dawn of Ruin \u2014 Logo_1"
+  - first:
+      213: 8097861374314825588
+    second: "The Dawn of Ruin \u2014 Logo_2"
+  - first:
+      213: 4681097294901879104
+    second: "The Dawn of Ruin \u2014 Logo_3"
+  - first:
+      213: -5652411106872022416
+    second: "The Dawn of Ruin \u2014 Logo_4"
+  - first:
+      213: 3336422045220687694
+    second: "The Dawn of Ruin \u2014 Logo_5"
+  - first:
+      213: -1963645697650656333
+    second: "The Dawn of Ruin \u2014 Logo_6"
+  - first:
+      213: -2497465195795643127
+    second: "The Dawn of Ruin \u2014 Logo_7"
+  - first:
+      213: 3318507893024140502
+    second: "The Dawn of Ruin \u2014 Logo_8"
+  - first:
+      213: -6063279671428445615
+    second: "The Dawn of Ruin \u2014 Logo_9"
+  - first:
+      213: 8186892688248182660
+    second: "The Dawn of Ruin \u2014 Logo_10"
+  - first:
+      213: 5958153950920699505
+    second: "The Dawn of Ruin \u2014 Logo_11"
+  - first:
+      213: 5410612352614531450
+    second: "The Dawn of Ruin \u2014 Logo_12"
+  - first:
+      213: -6017853535239754935
+    second: "The Dawn of Ruin \u2014 Logo_13"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_0"
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 74
+        width: 97
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27412f30aa7147ab0800000000000000
+      internalID: -5011354466378443662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_1"
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 44
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c0270d90f88f6c0800000000000000
+      internalID: -4109377387660964794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_2"
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 44
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47744600402616070800000000000000
+      internalID: 8097861374314825588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_3"
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 44
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0412bad203996f040800000000000000
+      internalID: 4681097294901879104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_4"
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 44
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07aab6acb0a9e81b0800000000000000
+      internalID: -5652411106872022416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_5"
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 44
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f492a4c2a5d4e20800000000000000
+      internalID: 3336422045220687694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_6"
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 43
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bbfece44aabfb4e0800000000000000
+      internalID: -1963645697650656333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_7"
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 43
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90503b5f2a8375dd0800000000000000
+      internalID: -2497465195795643127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_8"
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 11
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dca804b855bd0e20800000000000000
+      internalID: 3318507893024140502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_9"
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 12
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a09a27347eadba0800000000000000
+      internalID: -6063279671428445615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_10"
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 12
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4879641268fad9170800000000000000
+      internalID: 8186892688248182660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_11"
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 11
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ee7b1637d9fa250800000000000000
+      internalID: 5958153950920699505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_12"
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 12
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a710eee944b561b40800000000000000
+      internalID: 5410612352614531450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "The Dawn of Ruin \u2014 Logo_13"
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 11
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ba4b9f71a4c7ca0800000000000000
+      internalID: -6017853535239754935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "The Dawn of Ruin \u2014 Logo_0": -5011354466378443662
+      "The Dawn of Ruin \u2014 Logo_1": -4109377387660964794
+      "The Dawn of Ruin \u2014 Logo_10": 8186892688248182660
+      "The Dawn of Ruin \u2014 Logo_11": 5958153950920699505
+      "The Dawn of Ruin \u2014 Logo_12": 5410612352614531450
+      "The Dawn of Ruin \u2014 Logo_13": -6017853535239754935
+      "The Dawn of Ruin \u2014 Logo_2": 8097861374314825588
+      "The Dawn of Ruin \u2014 Logo_3": 4681097294901879104
+      "The Dawn of Ruin \u2014 Logo_4": -5652411106872022416
+      "The Dawn of Ruin \u2014 Logo_5": 3336422045220687694
+      "The Dawn of Ruin \u2014 Logo_6": -1963645697650656333
+      "The Dawn of Ruin \u2014 Logo_7": -2497465195795643127
+      "The Dawn of Ruin \u2014 Logo_8": 3318507893024140502
+      "The Dawn of Ruin \u2014 Logo_9": -6063279671428445615
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
