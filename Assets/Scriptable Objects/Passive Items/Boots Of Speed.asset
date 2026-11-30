@@ -14,13 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveData
   icon: {fileID: -3040697513973818278, guid: ef28197fe6c31b648952e2cb7e82cbb9, type: 3}
   maxLevel: 3
+  evolutionData: []
   baseStats:
     name: Boots Of Speed
     description: Increase Move Speed by 15%
     boosts:
       maxHealth: 0
       recovery: 0
-      moveSpeed: 0.15
+      moveSpeed: 15
       might: 0
       speed: 0
       magnet: 0
@@ -30,7 +31,7 @@ MonoBehaviour:
     boosts:
       maxHealth: 0
       recovery: 0
-      moveSpeed: 0.25
+      moveSpeed: 0
       might: 0
       speed: 0
       magnet: 0
@@ -39,7 +40,7 @@ MonoBehaviour:
     boosts:
       maxHealth: 0
       recovery: 0
-      moveSpeed: 0.35
+      moveSpeed: 0
       might: 0
       speed: 0
       magnet: 0

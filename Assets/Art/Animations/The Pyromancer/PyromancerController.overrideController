@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PyromancerController
+  m_Controller: {fileID: 9100000, guid: 6f4d9c9e56df5af43a51afde65ee9aec, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: fe7ccd53d3148f749b4a3c6090033c01, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f8f99abda16930f499f3b255a724d739, type: 2}

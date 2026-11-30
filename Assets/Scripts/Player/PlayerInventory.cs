@@ -1,8 +1,10 @@
+
 using UnityEngine;
 using System;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
+
 public class PlayerInventory : MonoBehaviour
 {
     [System.Serializable]
@@ -10,22 +12,22 @@ public class PlayerInventory : MonoBehaviour
     {
         public Item item;
         public Image image;
-        
+
         public void Assign(Item assignedItem)
         {
             item = assignedItem;
-            if (item is Weapon)
+
+            if (item is Weapon w)
             {
-                Weapon w = item as Weapon;
                 image.enabled = true;
                 image.sprite = w.data.icon;
             }
-            else 
+            else if (item is Passive p)
             {
-                Passive p = item as Passive;
                 image.enabled = true;
                 image.sprite = p.data.icon;
             }
+
             Debug.Log(string.Format("Assigned {0} to player.", item.name));
         }
 
@@ -53,22 +55,32 @@ public class PlayerInventory : MonoBehaviour
         public Image upgradeIcon;
         public Button upgradeButton;
     }
+
     [Header("UI Elements")]
     public List<WeaponData> availableWeapons = new List<WeaponData>();
     public List<PassiveData> availablePassives = new List<PassiveData>();
     public List<UpgradeUI> upgradeUIOptions = new List<UpgradeUI>();
 
     PlayerStats player;
+
     void Start()
     {
         player = GetComponent<PlayerStats>();
     }
 
-    public bool Has(ItemData type) { return Get(type); }
+    public bool Has(ItemData type)
+    {
+        return Get(type) != null;
+    }
+
     public Item Get(ItemData type)
     {
-        if (type is WeaponData) return Get(type as WeaponData);
-        else if (type is PassiveData) return Get(type as PassiveData);
+        if (type is WeaponData weaponData)
+            return Get(weaponData);
+
+        if (type is PassiveData passiveData)
+            return Get(passiveData);
+
         return null;
     }
 
@@ -76,10 +88,15 @@ public class PlayerInventory : MonoBehaviour
     {
         foreach (Slot s in passiveSlots)
         {
+            if (s == null || s.item == null)
+                continue;
+
             Passive p = s.item as Passive;
-            if (p.data == type)
+
+            if (p != null && p.data == type)
                 return p;
         }
+
         return null;
     }
 
@@ -87,21 +104,28 @@ public class PlayerInventory : MonoBehaviour
     {
         foreach (Slot s in weaponSlots)
         {
+            if (s == null || s.item == null)
+                continue;
+
             Weapon w = s.item as Weapon;
-            if (w.data == type)
+
+            if (w != null && w.data == type)
                 return w;
         }
+
         return null;
     }
 
     public bool Remove(WeaponData data, bool removeUpgradeAvailability = false)
     {
-        if (removeUpgradeAvailability) availableWeapons.Remove(data);
+        if (removeUpgradeAvailability)
+            availableWeapons.Remove(data);
 
         for (int i = 0; i < weaponSlots.Count; i++)
         {
             Weapon w = weaponSlots[i].item as Weapon;
-            if (w.data == data)
+
+            if (w != null && w.data == data)
             {
                 weaponSlots[i].Clear();
                 w.OnUnequip();
@@ -109,88 +133,114 @@ public class PlayerInventory : MonoBehaviour
                 return true;
             }
         }
+
         return false;
     }
 
     public bool Remove(PassiveData data, bool removeUpgradeAvailability = false)
     {
-        if (removeUpgradeAvailability) availablePassives.Remove(data);
+        if (removeUpgradeAvailability)
+            availablePassives.Remove(data);
 
-        for (int i = 0; i < weaponSlots.Count; i++)
+        for (int i = 0; i < passiveSlots.Count; i++)
         {
-            Passive p = weaponSlots[i].item as Passive;
-            if (p.data == data)
+            Passive p = passiveSlots[i].item as Passive;
+
+            if (p != null && p.data == data)
             {
-                weaponSlots[i].Clear();
+                passiveSlots[i].Clear();
                 p.OnUnequip();
                 Destroy(p.gameObject);
+                player.RecalculateStats();
                 return true;
             }
         }
+
         return false;
     }
 
     public bool Remove(ItemData data, bool removeUpgradeAvailability = false)
     {
-        if (data is PassiveData) return Remove(data as PassiveData, removeUpgradeAvailability);
-        else if (data is WeaponData) return Remove(data as WeaponData, removeUpgradeAvailability);
-        return false;
+        if (data is PassiveData passiveData)
+            return Remove(passiveData, removeUpgradeAvailability);
 
+        if (data is WeaponData weaponData)
+            return Remove(weaponData, removeUpgradeAvailability);
+
+        return false;
     }
 
     public int Add(WeaponData data)
     {
-        int slotNum = -1;
-        for (int i = 0; i < weaponSlots.Capacity; i++)
+        if (Get(data) != null)
         {
-            if (weaponSlots[i].IsEmpty())
+            Debug.LogWarning("Weapon already exists in inventory: " + data.name);
+            return -1;
+        }
+
+        int slotNum = -1;
+
+        for (int i = 0; i < weaponSlots.Count; i++)
+        {
+            if (weaponSlots[i] != null && weaponSlots[i].IsEmpty())
             {
                 slotNum = i;
                 break;
             }
         }
 
-        if (slotNum < 0) return slotNum;
+        if (slotNum < 0)
+            return -1;
+
         Type weaponType = Type.GetType(data.behaviour);
 
-        if (weaponType != null)
+        if (weaponType == null)
         {
-            GameObject go = new GameObject(data.baseStats.name + " Controller");
-            Weapon spawnedWeapon = (Weapon)go.AddComponent(weaponType);
-            spawnedWeapon.Initialise(data);
-            spawnedWeapon.transform.SetParent(transform);
-            spawnedWeapon.transform.localPosition = Vector2.zero;
-            spawnedWeapon.OnEquip();
-
-            weaponSlots[slotNum].Assign(spawnedWeapon);
-            if (GameManager.instance != null && GameManager.instance.isChoosingUpgrade)
-                GameManager.instance.EndLevelUp();
-            return slotNum;
-        }
-        else
-        {
-            Debug.LogWarning(string.Format("Invalid weapoon type specified for {0}.", data.name));
+            Debug.LogWarning("Invalid weapon type specified for " + data.name);
+            return -1;
         }
 
-        return -1;
+        GameObject go = new GameObject(data.baseStats.name + " Controller");
+        Weapon spawnedWeapon = (Weapon)go.AddComponent(weaponType);
 
+        spawnedWeapon.Initialise(data);
+        spawnedWeapon.transform.SetParent(transform);
+        spawnedWeapon.transform.localPosition = Vector2.zero;
+        spawnedWeapon.OnEquip();
+
+        weaponSlots[slotNum].Assign(spawnedWeapon);
+
+        if (GameManager.instance != null && GameManager.instance.isChoosingUpgrade)
+            GameManager.instance.EndLevelUp();
+
+        return slotNum;
     }
 
     public int Add(PassiveData data)
     {
-        int slotNum = -1;
-        for (int i = 0; i < passiveSlots.Capacity; i++)
+        if (Get(data) != null)
         {
-            if (passiveSlots[i].IsEmpty())
+            Debug.LogWarning("Passive already exists in inventory: " + data.name);
+            return -1;
+        }
+
+        int slotNum = -1;
+
+        for (int i = 0; i < passiveSlots.Count; i++)
+        {
+            if (passiveSlots[i] != null && passiveSlots[i].IsEmpty())
             {
                 slotNum = i;
                 break;
             }
         }
 
-        if (slotNum < 0) return slotNum;
+        if (slotNum < 0)
+            return -1;
+
         GameObject go = new GameObject(data.baseStats.name + " Passive");
         Passive p = go.AddComponent<Passive>();
+
         p.Initialise(data);
         p.transform.SetParent(transform);
         p.transform.localPosition = Vector2.zero;
@@ -198,54 +248,63 @@ public class PlayerInventory : MonoBehaviour
         passiveSlots[slotNum].Assign(p);
 
         if (GameManager.instance != null && GameManager.instance.isChoosingUpgrade)
-        {
             GameManager.instance.EndLevelUp();
-        }
+
         player.RecalculateStats();
+
         return slotNum;
     }
 
     public int Add(ItemData data)
     {
-        if (data is WeaponData) return Add(data as WeaponData);
-        else if (data is PassiveData) return Add(data as PassiveData);
+        if (data is WeaponData weaponData)
+            return Add(weaponData);
+
+        if (data is PassiveData passiveData)
+            return Add(passiveData);
+
         return -1;
     }
 
-    public void LevelUpWeapon(int slotIndex, int upgradeINdex)
+    public void LevelUpWeapon(int slotIndex, int upgradeIndex)
     {
-        if (weaponSlots.Count > slotIndex)
+        if (slotIndex < 0 || slotIndex >= weaponSlots.Count)
+            return;
+
+        Weapon weapon = weaponSlots[slotIndex].item as Weapon;
+
+        if (weapon == null)
+            return;
+
+        if (!weapon.DoLevelUp())
         {
-            Weapon weapon = weaponSlots[slotIndex].item as Weapon;
-            if (!weapon.DoLevelUp())
-            {
-                Debug.LogWarning(string.Format("Failed to level up {0}", weapon.name));
-                return;
-            }
+            Debug.LogWarning("Failed to level up " + weapon.name);
+            return;
         }
 
         if (GameManager.instance != null && GameManager.instance.isChoosingUpgrade)
-        {
             GameManager.instance.EndLevelUp();
-        }
     }
 
-    public void LevelUpPassiveItem(int slotIndex, int upgradeINdex)
+    public void LevelUpPassiveItem(int slotIndex, int upgradeIndex)
     {
-        if (passiveSlots.Count > slotIndex)
+        if (slotIndex < 0 || slotIndex >= passiveSlots.Count)
+            return;
+
+        Passive p = passiveSlots[slotIndex].item as Passive;
+
+        if (p == null)
+            return;
+
+        if (!p.DoLevelUp())
         {
-            Passive p = passiveSlots[slotIndex].item as Passive;
-            if (!p.DoLevelUp())
-            {
-                Debug.LogWarning(string.Format("Failed to level up {0}", p.name));
-                return;
-            }
+            Debug.LogWarning("Failed to level up " + p.name);
+            return;
         }
 
         if (GameManager.instance != null && GameManager.instance.isChoosingUpgrade)
-        {
             GameManager.instance.EndLevelUp();
-        }
+
         player.RecalculateStats();
     }
 
@@ -253,109 +312,128 @@ public class PlayerInventory : MonoBehaviour
     {
         List<WeaponData> availableWeaponUpgrades = new List<WeaponData>(availableWeapons);
         List<PassiveData> availablePassiveItemUpgrades = new List<PassiveData>(availablePassives);
-        Debug.Log("applyupgrade terpanggil");
+
+        availableWeaponUpgrades.RemoveAll(data =>
+        {
+            if (data == null)
+                return true;
+
+            Weapon ownedWeapon = Get(data);
+
+            return ownedWeapon != null && ownedWeapon.currentLevel >= data.maxLevel;
+        });
+
+        availablePassiveItemUpgrades.RemoveAll(data =>
+        {
+            if (data == null)
+                return true;
+
+            Passive ownedPassive = Get(data);
+
+            return ownedPassive != null && ownedPassive.currentLevel >= data.maxLevel;
+        });
+
+        Debug.Log("ApplyUpgrade terpanggil");
+
         foreach (UpgradeUI upgradeOption in upgradeUIOptions)
         {
+            upgradeOption.upgradeButton.onClick.RemoveAllListeners();
+
+            bool canChooseWeapon = availableWeaponUpgrades.Count > 0;
+            bool canChoosePassive = availablePassiveItemUpgrades.Count > 0;
+
+            if (!canChooseWeapon && !canChoosePassive)
+            {
+                DisableUpgradeUI(upgradeOption);
+                continue;
+            }
+
             int upgradeType;
-            if (availableWeaponUpgrades.Count == 0)
-            {
+
+            if (!canChooseWeapon)
                 upgradeType = 2;
-            }
-            else if (availablePassiveItemUpgrades.Count == 0)
-            {
+            else if (!canChoosePassive)
                 upgradeType = 1;
-            }
             else
-            {
                 upgradeType = UnityEngine.Random.Range(1, 3);
-            }
 
             if (upgradeType == 1)
             {
-                WeaponData chosenWeaponUpgrade = availableWeaponUpgrades[UnityEngine.Random.Range(0, availableWeaponUpgrades.Count)];
-                availableWeaponUpgrades.Remove(chosenWeaponUpgrade);
+                int randomIndex = UnityEngine.Random.Range(0, availableWeaponUpgrades.Count);
+                WeaponData chosenWeaponUpgrade = availableWeaponUpgrades[randomIndex];
 
-                if (chosenWeaponUpgrade != null)
+                availableWeaponUpgrades.RemoveAt(randomIndex);
+
+                Weapon ownedWeapon = Get(chosenWeaponUpgrade);
+
+                EnableUpgradeUI(upgradeOption);
+
+                if (ownedWeapon != null)
                 {
-                    EnableUpgradeUI(upgradeOption);
+                    int slotIndex = weaponSlots.FindIndex(s => s.item == ownedWeapon);
 
-                    bool isLevelUp = false;
-                    for (int i = 0; i < weaponSlots.Count; i++)
-                    {
-                        Weapon w = weaponSlots[i].item as Weapon;
-                        if (w != null && w.data == chosenWeaponUpgrade)
-                        {
-                            if (chosenWeaponUpgrade.maxLevel <= w.currentLevel)
-                            {
-                                isLevelUp = false;
-                                break;
-                            }
+                    upgradeOption.upgradeButton.onClick.AddListener(
+                        () => LevelUpWeapon(slotIndex, slotIndex)
+                    );
 
-                            upgradeOption.upgradeButton.onClick.AddListener(() => LevelUpWeapon(i, i));
-                            Weapon.Stats nextLevel = chosenWeaponUpgrade.GetLevelData(w.currentLevel + 1);
-                            upgradeOption.upgradeDescriptionDisplay.text = nextLevel.description;
-                            upgradeOption.upgradeNameDisplay.text = nextLevel.name;
-                            upgradeOption.upgradeIcon.sprite = chosenWeaponUpgrade.icon;
-                            isLevelUp = true;
-                            Debug.Log("Upgrade terpilih: " + chosenWeaponUpgrade.name);
-                            break;
+                    Weapon.Stats nextLevel = chosenWeaponUpgrade.GetLevelData(ownedWeapon.currentLevel + 1);
 
-                        }
-                    }
-                    if (!isLevelUp)
-                    {
-                        upgradeOption.upgradeButton.onClick.AddListener(() => Add(chosenWeaponUpgrade));
-                        upgradeOption.upgradeDescriptionDisplay.text = chosenWeaponUpgrade.baseStats.description;
-                        upgradeOption.upgradeNameDisplay.text = chosenWeaponUpgrade.baseStats.name;
-                        upgradeOption.upgradeIcon.sprite = chosenWeaponUpgrade.icon;
-                        Debug.Log("Upgrade terpilih: " + chosenWeaponUpgrade.name);
-                    }
+                    upgradeOption.upgradeDescriptionDisplay.text = nextLevel.description;
+                    upgradeOption.upgradeNameDisplay.text = nextLevel.name;
                 }
+                else
+                {
+                    upgradeOption.upgradeButton.onClick.AddListener(
+                        () => Add(chosenWeaponUpgrade)
+                    );
+
+                    upgradeOption.upgradeDescriptionDisplay.text = chosenWeaponUpgrade.baseStats.description;
+                    upgradeOption.upgradeNameDisplay.text = chosenWeaponUpgrade.baseStats.name;
+                }
+
+                upgradeOption.upgradeIcon.sprite = chosenWeaponUpgrade.icon;
+
+                Debug.Log("Upgrade terpilih: " + chosenWeaponUpgrade.name);
             }
-            else if (upgradeType == 2)
+            else
             {
-                PassiveData chosenPassiveUpgrade = availablePassiveItemUpgrades[UnityEngine.Random.Range(0, availablePassiveItemUpgrades.Count)];
-                availablePassiveItemUpgrades.Remove(chosenPassiveUpgrade);
+                int randomIndex = UnityEngine.Random.Range(0, availablePassiveItemUpgrades.Count);
+                PassiveData chosenPassiveUpgrade = availablePassiveItemUpgrades[randomIndex];
 
-                if (chosenPassiveUpgrade != null)
+                availablePassiveItemUpgrades.RemoveAt(randomIndex);
+
+                Passive ownedPassive = Get(chosenPassiveUpgrade);
+
+                EnableUpgradeUI(upgradeOption);
+
+                if (ownedPassive != null)
                 {
-                    EnableUpgradeUI(upgradeOption);
+                    int slotIndex = passiveSlots.FindIndex(s => s.item == ownedPassive);
 
-                    bool isLevelUp = false;
-                    for (int i = 0; i < passiveSlots.Count; i++)
-                    {
-                        Passive p = passiveSlots[i].item as Passive;
-                        if (p != null && p.data == chosenPassiveUpgrade)
-                        {
-                            if (chosenPassiveUpgrade.maxLevel <= p.currentLevel)
-                            {
-                                isLevelUp = false;
-                                break;
-                            }
+                    upgradeOption.upgradeButton.onClick.AddListener(
+                        () => LevelUpPassiveItem(slotIndex, slotIndex)
+                    );
 
-                            upgradeOption.upgradeButton.onClick.AddListener(() => LevelUpPassiveItem(i, i));
-                            Passive.Modifier nextLevel = chosenPassiveUpgrade.GetLevelData(p.currentLevel + 1);
-                            upgradeOption.upgradeDescriptionDisplay.text = nextLevel.description;
-                            upgradeOption.upgradeNameDisplay.text = nextLevel.name;
-                            upgradeOption.upgradeIcon.sprite = chosenPassiveUpgrade.icon;
-                            isLevelUp = true;
-                            Debug.Log("Upgrade terpilih: " + chosenPassiveUpgrade.name);
-                            break;
+                    Passive.Modifier nextLevel = chosenPassiveUpgrade.GetLevelData(ownedPassive.currentLevel + 1);
 
-                        }
-                    }
-                    if (!isLevelUp)
-                    {
-                        upgradeOption.upgradeButton.onClick.AddListener(() => Add(chosenPassiveUpgrade));
-                        upgradeOption.upgradeDescriptionDisplay.text = chosenPassiveUpgrade.baseStats.description;
-                        upgradeOption.upgradeNameDisplay.text = chosenPassiveUpgrade.baseStats.name;
-                        upgradeOption.upgradeIcon.sprite = chosenPassiveUpgrade.icon;
-                        Debug.Log("Upgrade terpilih: " + chosenPassiveUpgrade.name);
-                    }
+                    upgradeOption.upgradeDescriptionDisplay.text = nextLevel.description;
+                    upgradeOption.upgradeNameDisplay.text = nextLevel.name;
                 }
+                else
+                {
+                    upgradeOption.upgradeButton.onClick.AddListener(
+                        () => Add(chosenPassiveUpgrade)
+                    );
+
+                    upgradeOption.upgradeDescriptionDisplay.text = chosenPassiveUpgrade.baseStats.description;
+                    upgradeOption.upgradeNameDisplay.text = chosenPassiveUpgrade.baseStats.name;
+                }
+
+                upgradeOption.upgradeIcon.sprite = chosenPassiveUpgrade.icon;
+
+                Debug.Log("Upgrade terpilih: " + chosenPassiveUpgrade.name);
             }
         }
-
     }
 
     void RemoveUpgradeOption()
